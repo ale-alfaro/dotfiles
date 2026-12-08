@@ -18,6 +18,8 @@ _probe-rs() {
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -35,11 +37,13 @@ _probe-rs() {
         case $line[1] in
             (dap-server)
 _arguments "${_arguments_options[@]}" : \
-'--port=[IP port number to listen for incoming DAP connections, e.g. "50000"]:PORT:_default' \
-'--ip=[IP address to listen for incoming DAP connections, e.g. "127.0.0.1"]:IP:_default' \
+'--port=[IP port number to listen for incoming DAP connections, e.g. "50000". When omitted, the DAP server communicates over stdin/stdout]:PORT:_default' \
+'--ip=[IP address to listen for incoming DAP connections, e.g. "127.0.0.1". Defaults to "127.0.0.1"]:IP:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--single-session[Some editors and IDEs expect the debug adapter processes to exit at the end of every debug session (on receiving a \`Disconnect\` or \`Terminate\` request)]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
@@ -52,6 +56,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -62,18 +68,24 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
-'--target-sel=[SWD Multidrop target selection value]:TARGET_SEL:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'--target-sel=[SWD Multidrop target selection value for --verbose mode]:TARGET_SEL:_default' \
+'*--scan-chain=[Override JTAG scan chain IR lengths for --verbose mode (bypasses auto-detection)]:IR_LEN:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
+'-v[Enumerate all debug ports and components on the target]' \
+'--verbose[Enumerate all debug ports and components on the target]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
@@ -84,16 +96,21 @@ _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'--method=[How to reset the target. \`pin\` fails if \`reset_line_connected\` is false in the probe settings]:METHOD:((pin\:"Pulse the reset line of the probe"
+core\:"Reset the core through the debug interface"))' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -106,17 +123,20 @@ _arguments "${_arguments_options[@]}" : \
 '--gdb=[Spawn gdb after starting the gdbserver.]:GDB:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--reset-halt[Use this flag to reset and halt (instead of just a halt) the attached core after attaching to the target.]' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -130,71 +150,82 @@ _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
-'--exe=[Binary to debug]:EXE:_files' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'*-c+[Execute a debug console command before entering the interactive console. May be specified multiple times; the commands are executed in order]:COMMAND:_default' \
+'*--command=[Execute a debug console command before entering the interactive console. May be specified multiple times; the commands are executed in order]:COMMAND:_default' \
+'--flash-layout=[Requests the flash builder to output the layout into the given file in SVG format]:filename:_default' \
+'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overridden]:PREFER_FLASH_ALGORITHM:_default' \
+'--ram-chunk-size=[Chunk size, in bytes, for writing data directly to RAM]:RAM_CHUNK_SIZE:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
+'--launch[Launch instead of just attaching. This will reset the target and allow the binary to be flashed, if provided]' \
 '--no-catch-reset[Disable reset vector catch if its supported on the target]' \
 '--no-catch-hardfault[Disable hardfault vector catch if its supported on the target]' \
+'--no-catch-svc[Disable SVC vector catch (halts on SVC exception). Only applies to ARMv7-A/R cores]' \
+'--no-catch-hlt[Disable HLT vector catch (halts on UNDEF exception for HLT instruction). Only applies to ARMv7-A/R cores]' \
+'--no-rtt[Disable reading RTT data]' \
+'--disable-progressbars[]' \
+'--disable-double-buffering[Use this flag to disable double-buffering when downloading flash data. If download fails during programming with timeout errors, try this option]' \
+'--restore-unwritten[Enable this flag to restore all bytes erased in the sector erase but not overwritten by any page]' \
+'--preverify[Before flashing, compare each erase sector with the image, and skip the sectors that are up to date]' \
+'--verify[After flashing, read back all the flashed data to verify it has been written correctly]' \
+'--chip-erase[Whether to erase the entire chip before downloading]' \
+'--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
+'::binary -- Binary to debug (ELF file). If provided with --launch, the binary will be flashed to the target:_files' \
 && ret=0
 ;;
 (download)
 _arguments "${_arguments_options[@]}" : \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--flash-layout=[Requests the flash builder to output the layout into the given file in SVG format]:filename:_default' \
-'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overriden]:PREFER_FLASH_ALGORITHM:_default' \
-'--binary-format=[If a format is provided, use it. If a target has a preferred format, we use that. Finally, if neither of the above cases are true, we default to ELF]:BINARY_FORMAT:_default' \
-'--base-address=[The address in memory where the binary will be put at. This is only considered when \`bin\` is selected as the format]:BASE_ADDRESS:_default' \
-'--skip=[The number of bytes to skip at the start of the binary file. This is only considered when \`bin\` is selected as the format]:SKIP:_default' \
-'--idf-bootloader=[The idf bootloader path]:IDF_BOOTLOADER:_default' \
-'--idf-partition-table=[The idf partition table path]:IDF_PARTITION_TABLE:_default' \
-'--idf-target-app-partition=[The idf target app partition]:IDF_TARGET_APP_PARTITION:_default' \
-'--idf-flash-mode=[Flash SPI mode]:IDF_FLASH_MODE:((qio\:"Quad I/O (4 pins used for address & data)"
-qout\:"Quad Output (4 pins used for data)"
-dio\:"Dual I/O (2 pins used for address & data)"
-dout\:"Dual Output (2 pins used for data)"))' \
-'--idf-flash-freq=[Flash SPI frequency]:IDF_FLASH_FREQ:((12mhz\:"12 MHz"
-15mhz\:"15 MHz"
-16mhz\:"16 MHz"
-20mhz\:"20 MHz"
-24mhz\:"24 MHz"
-26mhz\:"26 MHz"
-30mhz\:"30 MHz"
-40mhz\:"40 MHz"
-48mhz\:"48 MHz"
-60mhz\:"60 MHz"
-80mhz\:"80 MHz"))' \
-'*--skip-section=[Section name to skip flashing. This option may be specified multiple times, and is only considered when \`elf\` is selected as the format]:SKIP_SECTION:_default' \
+'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overridden]:PREFER_FLASH_ALGORITHM:_default' \
+'--ram-chunk-size=[Chunk size, in bytes, for writing data directly to RAM]:RAM_CHUNK_SIZE:_default' \
+'--binary-format=[]:BINARY_FORMAT:(target bin hex elf idf uf2)' \
+'--base-address=[]:BASE_ADDRESS:_default' \
+'--skip=[]:SKIP:_default' \
+'--idf-bootloader=[]:IDF_BOOTLOADER:_default' \
+'--idf-partition-table=[]:IDF_PARTITION_TABLE:_default' \
+'--idf-target-app-partition=[]:IDF_TARGET_APP_PARTITION:_default' \
+'--idf-flash-mode=[]:IDF_FLASH_MODE:(qio qout dio dout)' \
+'--idf-flash-freq=[]:IDF_FLASH_FREQ:(12mhz 15mhz 16mhz 20mhz 24mhz 26mhz 30mhz 40mhz 48mhz 60mhz 80mhz)' \
+'*--skip-section=[]:SKIP_SECTION:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--disable-progressbars[]' \
 '--disable-double-buffering[Use this flag to disable double-buffering when downloading flash data. If download fails during programming with timeout errors, try this option]' \
 '--restore-unwritten[Enable this flag to restore all bytes erased in the sector erase but not overwritten by any page]' \
-'--preverify[Before flashing, read back all the flashed data to skip flashing if the device is up to date]' \
+'--preverify[Before flashing, compare each erase sector with the image, and skip the sectors that are up to date]' \
 '--verify[After flashing, read back all the flashed data to verify it has been written correctly]' \
 '--chip-erase[Whether to erase the entire chip before downloading]' \
 '--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
+'--start[Start the firmware after the download]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
@@ -205,38 +236,28 @@ dout\:"Dual Output (2 pins used for data)"))' \
 _arguments "${_arguments_options[@]}" : \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
-'--binary-format=[If a format is provided, use it. If a target has a preferred format, we use that. Finally, if neither of the above cases are true, we default to ELF]:BINARY_FORMAT:_default' \
-'--base-address=[The address in memory where the binary will be put at. This is only considered when \`bin\` is selected as the format]:BASE_ADDRESS:_default' \
-'--skip=[The number of bytes to skip at the start of the binary file. This is only considered when \`bin\` is selected as the format]:SKIP:_default' \
-'--idf-bootloader=[The idf bootloader path]:IDF_BOOTLOADER:_default' \
-'--idf-partition-table=[The idf partition table path]:IDF_PARTITION_TABLE:_default' \
-'--idf-target-app-partition=[The idf target app partition]:IDF_TARGET_APP_PARTITION:_default' \
-'--idf-flash-mode=[Flash SPI mode]:IDF_FLASH_MODE:((qio\:"Quad I/O (4 pins used for address & data)"
-qout\:"Quad Output (4 pins used for data)"
-dio\:"Dual I/O (2 pins used for address & data)"
-dout\:"Dual Output (2 pins used for data)"))' \
-'--idf-flash-freq=[Flash SPI frequency]:IDF_FLASH_FREQ:((12mhz\:"12 MHz"
-15mhz\:"15 MHz"
-16mhz\:"16 MHz"
-20mhz\:"20 MHz"
-24mhz\:"24 MHz"
-26mhz\:"26 MHz"
-30mhz\:"30 MHz"
-40mhz\:"40 MHz"
-48mhz\:"48 MHz"
-60mhz\:"60 MHz"
-80mhz\:"80 MHz"))' \
-'*--skip-section=[Section name to skip flashing. This option may be specified multiple times, and is only considered when \`elf\` is selected as the format]:SKIP_SECTION:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'--binary-format=[]:BINARY_FORMAT:(target bin hex elf idf uf2)' \
+'--base-address=[]:BASE_ADDRESS:_default' \
+'--skip=[]:SKIP:_default' \
+'--idf-bootloader=[]:IDF_BOOTLOADER:_default' \
+'--idf-partition-table=[]:IDF_PARTITION_TABLE:_default' \
+'--idf-target-app-partition=[]:IDF_TARGET_APP_PARTITION:_default' \
+'--idf-flash-mode=[]:IDF_FLASH_MODE:(qio qout dio dout)' \
+'--idf-flash-freq=[]:IDF_FLASH_FREQ:(12mhz 15mhz 16mhz 20mhz 24mhz 26mhz 30mhz 40mhz 48mhz 60mhz 80mhz)' \
+'*--skip-section=[]:SKIP_SECTION:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--disable-progressbars[]' \
 '--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
@@ -250,16 +271,19 @@ dout\:"Dual Output (2 pins used for data)"))' \
 _arguments "${_arguments_options[@]}" : \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--disable-progressbars[]' \
 '--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
@@ -277,66 +301,66 @@ json\:"Json output"))' \
 '-Z+[No-op, ignored. Flag only exists for CLI compatibility with libtest]:UNSTABLE_FLAGS:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--flash-layout=[Requests the flash builder to output the layout into the given file in SVG format]:filename:_default' \
-'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overriden]:PREFER_FLASH_ALGORITHM:_default' \
-'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
-'--binary-format=[If a format is provided, use it. If a target has a preferred format, we use that. Finally, if neither of the above cases are true, we default to ELF]:BINARY_FORMAT:_default' \
-'--base-address=[The address in memory where the binary will be put at. This is only considered when \`bin\` is selected as the format]:BASE_ADDRESS:_default' \
-'--skip=[The number of bytes to skip at the start of the binary file. This is only considered when \`bin\` is selected as the format]:SKIP:_default' \
-'--idf-bootloader=[The idf bootloader path]:IDF_BOOTLOADER:_default' \
-'--idf-partition-table=[The idf partition table path]:IDF_PARTITION_TABLE:_default' \
-'--idf-target-app-partition=[The idf target app partition]:IDF_TARGET_APP_PARTITION:_default' \
-'--idf-flash-mode=[Flash SPI mode]:IDF_FLASH_MODE:((qio\:"Quad I/O (4 pins used for address & data)"
-qout\:"Quad Output (4 pins used for data)"
-dio\:"Dual I/O (2 pins used for address & data)"
-dout\:"Dual Output (2 pins used for data)"))' \
-'--idf-flash-freq=[Flash SPI frequency]:IDF_FLASH_FREQ:((12mhz\:"12 MHz"
-15mhz\:"15 MHz"
-16mhz\:"16 MHz"
-20mhz\:"20 MHz"
-24mhz\:"24 MHz"
-26mhz\:"26 MHz"
-30mhz\:"30 MHz"
-40mhz\:"40 MHz"
-48mhz\:"48 MHz"
-60mhz\:"60 MHz"
-80mhz\:"80 MHz"))' \
-'*--skip-section=[Section name to skip flashing. This option may be specified multiple times, and is only considered when \`elf\` is selected as the format]:SKIP_SECTION:_default' \
+'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overridden]:PREFER_FLASH_ALGORITHM:_default' \
+'--ram-chunk-size=[Chunk size, in bytes, for writing data directly to RAM]:RAM_CHUNK_SIZE:_default' \
+'--binary-format=[]:BINARY_FORMAT:(target bin hex elf idf uf2)' \
+'--base-address=[]:BASE_ADDRESS:_default' \
+'--skip=[]:SKIP:_default' \
+'--idf-bootloader=[]:IDF_BOOTLOADER:_default' \
+'--idf-partition-table=[]:IDF_PARTITION_TABLE:_default' \
+'--idf-target-app-partition=[]:IDF_TARGET_APP_PARTITION:_default' \
+'--idf-flash-mode=[]:IDF_FLASH_MODE:(qio qout dio dout)' \
+'--idf-flash-freq=[]:IDF_FLASH_FREQ:(12mhz 15mhz 16mhz 20mhz 24mhz 26mhz 30mhz 40mhz 48mhz 60mhz 80mhz)' \
+'*--skip-section=[]:SKIP_SECTION:_default' \
 '--log-format=[The format string to use when printing defmt encoded log messages from the target]:LOG_FORMAT:_default' \
-'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate]:TARGET_OUTPUT_FILE:_default' \
-'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`)]:SEMIHOSTING_FILE:_default' \
+'--zephyr-log-dictionary=[Zephyr dictionary logging database (\`log_dictionary.json\`) to decode Zephyr dictionary-based logs with]:ZEPHYR_LOG_DICTIONARY:_files' \
+'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate. The target serial port is the \`serial\` channel]:TARGET_OUTPUT_FILE:_default' \
+'--scan-region=[Memory region to scan for control block]:SCAN_REGION:_default' \
+'--rtt-channel-mode=[RTT channel mode to use]:RTT_CHANNEL_MODE:((no-block-skip\:"Skip writing the data completely if it doesn'\''t fit in its entirety"
+no-block-trim\:"Write as much as possible of the data and ignore the rest"
+block-if-full\:"Block (spin) if the buffer is full. Note that if the application writes within a critical section, using this mode can cause the application to freeze if the buffer becomes full and is not read by the host"))' \
+'*--rtt-up-channels=[RTT up channels to display]:RTT_UP_CHANNELS:_default' \
+'--rtt-down-channel=[RTT down channel to use]:RTT_DOWN_CHANNEL:_default' \
+'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
+'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`, with an exact file name. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory]:SEMIHOSTING_FILE:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--catch-reset[Deprecated(catch_reset is enabled by default) - Use no_reset_catch to disable this]' \
 '--catch-hardfault[Deprecated(catch_hardfault is enabled by default) - Use no_catch_hardfault to disable this]' \
 '--no-catch-reset[Disable reset vector catch if its supported on the target]' \
 '--no-catch-hardfault[Disable hardfault vector catch if its supported on the target]' \
+'--no-catch-svc[Disable SVC vector catch (halts on SVC exception). Only applies to ARMv7-A/R cores]' \
+'--no-catch-hlt[Disable HLT vector catch (halts on UNDEF exception for HLT instruction). Only applies to ARMv7-A/R cores]' \
 '--list[List all tests instead of executing them]' \
 '--exact[If set, filters are matched exactly rather than by substring]' \
 '--ignored[If set, run only ignored tests]' \
 '--include-ignored[If set, run ignored and non-ignored tests]' \
-'--nocapture[]' \
-'--show-output[No-op, ignored. libtest-mimic does not currently capture stdout]' \
+'--nocapture[Show the output of all tests while they run. By default, only the output of failed tests is shown]' \
+'--show-output[No-op, ignored. Flag only exists for CLI compatibility with libtest]' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--disable-progressbars[]' \
 '--disable-double-buffering[Use this flag to disable double-buffering when downloading flash data. If download fails during programming with timeout errors, try this option]' \
 '--restore-unwritten[Enable this flag to restore all bytes erased in the sector erase but not overwritten by any page]' \
-'--preverify[Before flashing, read back all the flashed data to skip flashing if the device is up to date]' \
+'--preverify[Before flashing, compare each erase sector with the image, and skip the sectors that are up to date]' \
 '--verify[After flashing, read back all the flashed data to verify it has been written correctly]' \
 '--chip-erase[Whether to erase the entire chip before downloading]' \
 '--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
+'--list-rtt[List RTT channels and exit]' \
 '--always-print-stacktrace[Always print the stacktrace on ctrl + c]' \
-'--no-location[Suppress filename and line number information from the rtt log]' \
-'--no-timestamps[Suppress timestamps from the rtt log]' \
-'--rtt-scan-memory[Scan the memory to find the RTT control block]' \
+'--no-location[Suppress filename and line number information]' \
+'--no-timestamps[Suppress timestamps]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
@@ -348,80 +372,56 @@ If the binary does not use `embedded-test` the binary will be flashed and run no
 ;;
 (attach)
 _arguments "${_arguments_options[@]}" : \
-'--format=[Configure formatting of the test report output]:pretty|terse|json:((pretty\:"One line per test. Output for humans. (default)"
-terse\:"One character per test. Usefull for test suites with many tests"
-json\:"Json output"))' \
-'*--skip-test=[Skip tests whose names contain FILTER (this flag can be used multiple times)]:FILTER:_default' \
-'-Z+[No-op, ignored. Flag only exists for CLI compatibility with libtest]:UNSTABLE_FLAGS:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
-'--flash-layout=[Requests the flash builder to output the layout into the given file in SVG format]:filename:_default' \
-'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overriden]:PREFER_FLASH_ALGORITHM:_default' \
-'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
-'--binary-format=[If a format is provided, use it. If a target has a preferred format, we use that. Finally, if neither of the above cases are true, we default to ELF]:BINARY_FORMAT:_default' \
-'--base-address=[The address in memory where the binary will be put at. This is only considered when \`bin\` is selected as the format]:BASE_ADDRESS:_default' \
-'--skip=[The number of bytes to skip at the start of the binary file. This is only considered when \`bin\` is selected as the format]:SKIP:_default' \
-'--idf-bootloader=[The idf bootloader path]:IDF_BOOTLOADER:_default' \
-'--idf-partition-table=[The idf partition table path]:IDF_PARTITION_TABLE:_default' \
-'--idf-target-app-partition=[The idf target app partition]:IDF_TARGET_APP_PARTITION:_default' \
-'--idf-flash-mode=[Flash SPI mode]:IDF_FLASH_MODE:((qio\:"Quad I/O (4 pins used for address & data)"
-qout\:"Quad Output (4 pins used for data)"
-dio\:"Dual I/O (2 pins used for address & data)"
-dout\:"Dual Output (2 pins used for data)"))' \
-'--idf-flash-freq=[Flash SPI frequency]:IDF_FLASH_FREQ:((12mhz\:"12 MHz"
-15mhz\:"15 MHz"
-16mhz\:"16 MHz"
-20mhz\:"20 MHz"
-24mhz\:"24 MHz"
-26mhz\:"26 MHz"
-30mhz\:"30 MHz"
-40mhz\:"40 MHz"
-48mhz\:"48 MHz"
-60mhz\:"60 MHz"
-80mhz\:"80 MHz"))' \
-'*--skip-section=[Section name to skip flashing. This option may be specified multiple times, and is only considered when \`elf\` is selected as the format]:SKIP_SECTION:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'--binary-format=[]:BINARY_FORMAT:(target bin hex elf idf uf2)' \
+'--base-address=[]:BASE_ADDRESS:_default' \
+'--skip=[]:SKIP:_default' \
+'--idf-bootloader=[]:IDF_BOOTLOADER:_default' \
+'--idf-partition-table=[]:IDF_PARTITION_TABLE:_default' \
+'--idf-target-app-partition=[]:IDF_TARGET_APP_PARTITION:_default' \
+'--idf-flash-mode=[]:IDF_FLASH_MODE:(qio qout dio dout)' \
+'--idf-flash-freq=[]:IDF_FLASH_FREQ:(12mhz 15mhz 16mhz 20mhz 24mhz 26mhz 30mhz 40mhz 48mhz 60mhz 80mhz)' \
+'*--skip-section=[]:SKIP_SECTION:_default' \
 '--log-format=[The format string to use when printing defmt encoded log messages from the target]:LOG_FORMAT:_default' \
-'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate]:TARGET_OUTPUT_FILE:_default' \
-'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`)]:SEMIHOSTING_FILE:_default' \
+'--zephyr-log-dictionary=[Zephyr dictionary logging database (\`log_dictionary.json\`) to decode Zephyr dictionary-based logs with]:ZEPHYR_LOG_DICTIONARY:_files' \
+'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate. The target serial port is the \`serial\` channel]:TARGET_OUTPUT_FILE:_default' \
+'--scan-region=[Memory region to scan for control block]:SCAN_REGION:_default' \
+'--rtt-channel-mode=[RTT channel mode to use]:RTT_CHANNEL_MODE:((no-block-skip\:"Skip writing the data completely if it doesn'\''t fit in its entirety"
+no-block-trim\:"Write as much as possible of the data and ignore the rest"
+block-if-full\:"Block (spin) if the buffer is full. Note that if the application writes within a critical section, using this mode can cause the application to freeze if the buffer becomes full and is not read by the host"))' \
+'*--rtt-up-channels=[RTT up channels to display]:RTT_UP_CHANNELS:_default' \
+'--rtt-down-channel=[RTT down channel to use]:RTT_DOWN_CHANNEL:_default' \
+'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
+'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`, with an exact file name. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory]:SEMIHOSTING_FILE:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--catch-reset[Deprecated(catch_reset is enabled by default) - Use no_reset_catch to disable this]' \
 '--catch-hardfault[Deprecated(catch_hardfault is enabled by default) - Use no_catch_hardfault to disable this]' \
 '--no-catch-reset[Disable reset vector catch if its supported on the target]' \
 '--no-catch-hardfault[Disable hardfault vector catch if its supported on the target]' \
-'--list[List all tests instead of executing them]' \
-'--exact[If set, filters are matched exactly rather than by substring]' \
-'--ignored[If set, run only ignored tests]' \
-'--include-ignored[If set, run ignored and non-ignored tests]' \
-'--nocapture[]' \
-'--show-output[No-op, ignored. libtest-mimic does not currently capture stdout]' \
+'--no-catch-svc[Disable SVC vector catch (halts on SVC exception). Only applies to ARMv7-A/R cores]' \
+'--no-catch-hlt[Disable HLT vector catch (halts on UNDEF exception for HLT instruction). Only applies to ARMv7-A/R cores]' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
-'--disable-progressbars[]' \
-'--disable-double-buffering[Use this flag to disable double-buffering when downloading flash data. If download fails during programming with timeout errors, try this option]' \
-'--restore-unwritten[Enable this flag to restore all bytes erased in the sector erase but not overwritten by any page]' \
-'--preverify[Before flashing, read back all the flashed data to skip flashing if the device is up to date]' \
-'--verify[After flashing, read back all the flashed data to verify it has been written correctly]' \
-'--chip-erase[Whether to erase the entire chip before downloading]' \
-'--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
+'--list-rtt[List RTT channels and exit]' \
 '--always-print-stacktrace[Always print the stacktrace on ctrl + c]' \
-'--no-location[Suppress filename and line number information from the rtt log]' \
-'--no-timestamps[Suppress timestamps from the rtt log]' \
-'--rtt-scan-memory[Scan the memory to find the RTT control block]' \
+'--no-location[Suppress filename and line number information]' \
+'--no-timestamps[Suppress timestamps]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-'*::filter -- The TEST_FILTER string is tested against the name of all tests, and only those tests whose names contain the filter are run. Multiple filter strings may be passed, which will run all tests matching any of the filters.:_default' \
-':path -- The path to the ELF file to flash and run.
-If the binary uses `embedded-test` each test will be executed in turn. See `TEST OPTIONS` for more configuration options exclusive to this mode.
-If the binary does not use `embedded-test` the binary will be flashed and run normally. See `RUN OPTIONS` for more configuration options exclusive to this mode.:_files' \
+'::path -- The path to the ELF file used to locate the RTT control block and decode defmt frames. The target is not flashed or reset:_files' \
 && ret=0
 ;;
 (trace)
@@ -429,16 +429,19 @@ _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -451,21 +454,24 @@ _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-":: :_probe-rs__itm_commands" \
+":: :_probe-rs__subcmd__itm_commands" \
 "*::: :->itm" \
 && ret=0
 
@@ -480,6 +486,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -492,6 +500,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -503,7 +513,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__itm__help_commands" \
+":: :_probe-rs__subcmd__itm__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -538,11 +548,13 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-":: :_probe-rs__chip_commands" \
+":: :_probe-rs__subcmd__chip_commands" \
 "*::: :->chip" \
 && ret=0
 
@@ -557,6 +569,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -568,6 +582,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -577,7 +593,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__chip__help_commands" \
+":: :_probe-rs__subcmd__chip__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -611,9 +627,10 @@ esac
 _arguments "${_arguments_options[@]}" : \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--address=[Start address for the benchmark test]:ADDRESS:_default' \
 '--min-speed=[Minimum speed for the debug probe]:MIN_SPEED:_default' \
 '--max-speed=[Maximum speed for the debug probe]:MAX_SPEED:_default' \
@@ -622,10 +639,12 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -641,71 +660,69 @@ json\:"Json output"))' \
 '-Z+[No-op, ignored. Flag only exists for CLI compatibility with libtest]:UNSTABLE_FLAGS:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--flash-layout=[Requests the flash builder to output the layout into the given file in SVG format]:filename:_default' \
-'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overriden]:PREFER_FLASH_ALGORITHM:_default' \
-'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
-'--binary-format=[If a format is provided, use it. If a target has a preferred format, we use that. Finally, if neither of the above cases are true, we default to ELF]:BINARY_FORMAT:_default' \
-'--base-address=[The address in memory where the binary will be put at. This is only considered when \`bin\` is selected as the format]:BASE_ADDRESS:_default' \
-'--skip=[The number of bytes to skip at the start of the binary file. This is only considered when \`bin\` is selected as the format]:SKIP:_default' \
-'--idf-bootloader=[The idf bootloader path]:IDF_BOOTLOADER:_default' \
-'--idf-partition-table=[The idf partition table path]:IDF_PARTITION_TABLE:_default' \
-'--idf-target-app-partition=[The idf target app partition]:IDF_TARGET_APP_PARTITION:_default' \
-'--idf-flash-mode=[Flash SPI mode]:IDF_FLASH_MODE:((qio\:"Quad I/O (4 pins used for address & data)"
-qout\:"Quad Output (4 pins used for data)"
-dio\:"Dual I/O (2 pins used for address & data)"
-dout\:"Dual Output (2 pins used for data)"))' \
-'--idf-flash-freq=[Flash SPI frequency]:IDF_FLASH_FREQ:((12mhz\:"12 MHz"
-15mhz\:"15 MHz"
-16mhz\:"16 MHz"
-20mhz\:"20 MHz"
-24mhz\:"24 MHz"
-26mhz\:"26 MHz"
-30mhz\:"30 MHz"
-40mhz\:"40 MHz"
-48mhz\:"48 MHz"
-60mhz\:"60 MHz"
-80mhz\:"80 MHz"))' \
-'*--skip-section=[Section name to skip flashing. This option may be specified multiple times, and is only considered when \`elf\` is selected as the format]:SKIP_SECTION:_default' \
+'*--prefer-flash-algorithm=[The preferred flash algorithms for specific memory regions can be overridden]:PREFER_FLASH_ALGORITHM:_default' \
+'--ram-chunk-size=[Chunk size, in bytes, for writing data directly to RAM]:RAM_CHUNK_SIZE:_default' \
+'--binary-format=[]:BINARY_FORMAT:(target bin hex elf idf uf2)' \
+'--base-address=[]:BASE_ADDRESS:_default' \
+'--skip=[]:SKIP:_default' \
+'--idf-bootloader=[]:IDF_BOOTLOADER:_default' \
+'--idf-partition-table=[]:IDF_PARTITION_TABLE:_default' \
+'--idf-target-app-partition=[]:IDF_TARGET_APP_PARTITION:_default' \
+'--idf-flash-mode=[]:IDF_FLASH_MODE:(qio qout dio dout)' \
+'--idf-flash-freq=[]:IDF_FLASH_FREQ:(12mhz 15mhz 16mhz 20mhz 24mhz 26mhz 30mhz 40mhz 48mhz 60mhz 80mhz)' \
+'*--skip-section=[]:SKIP_SECTION:_default' \
 '--log-format=[The format string to use when printing defmt encoded log messages from the target]:LOG_FORMAT:_default' \
-'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate]:TARGET_OUTPUT_FILE:_default' \
-'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`)]:SEMIHOSTING_FILE:_default' \
+'--zephyr-log-dictionary=[Zephyr dictionary logging database (\`log_dictionary.json\`) to decode Zephyr dictionary-based logs with]:ZEPHYR_LOG_DICTIONARY:_files' \
+'*--target-output-file=[File name to store formatted output at. Different channels can be assigned to different files using channel=file arguments to multiple occurrences (eg. \`--target-output-file defmt=out/defmt.txt --target-output-file out/default\`). Channel names can be prefixed with \`rtt\:\` or \`semihosting\:\` (eg. \`semihosting\:stdout\`) to disambiguate. The target serial port is the \`serial\` channel]:TARGET_OUTPUT_FILE:_default' \
+'--scan-region=[Memory region to scan for control block]:SCAN_REGION:_default' \
+'--rtt-channel-mode=[RTT channel mode to use]:RTT_CHANNEL_MODE:((no-block-skip\:"Skip writing the data completely if it doesn'\''t fit in its entirety"
+no-block-trim\:"Write as much as possible of the data and ignore the rest"
+block-if-full\:"Block (spin) if the buffer is full. Note that if the application writes within a critical section, using this mode can cause the application to freeze if the buffer becomes full and is not read by the host"))' \
+'*--rtt-up-channels=[RTT up channels to display]:RTT_UP_CHANNELS:_default' \
+'--rtt-down-channel=[RTT down channel to use]:RTT_DOWN_CHANNEL:_default' \
+'--stack-frame-limit=[Limit the number of stack frames to print]:STACK_FRAME_LIMIT:_default' \
+'*--semihosting-file=[File name to expose via semihosting. Values ending with a slash expose the whole directory. By using \`target=host\` arguments the names can differ between the host and the target. TCP and UNIX domain socket connections are possible by exposing files of the form \`tcp\:hostname\:port\` or \`unix\:/some/path\`, with an exact file name. \`file\:/some/path\` is valid for files too. If the target path starts with a \`^\` and ends with a \`\$\` it'\''s interpreted as a regular expression and captures are expanded in the host path (e.g. \`--semihosting-file "^/(\\d).(\\d)\$=/path\$1/file\$2.txt"\`). The host path must start with a directory. The target can read and write what you expose, but it cannot leave an exposed directory]:SEMIHOSTING_FILE:_default' \
 '--duration=[Duration of profile in seconds]:DURATION:_default' \
-'--core=[Which core to profile]:CORE:_default' \
-'--limit=[Limit the number of entries to output]:LIMIT:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--catch-reset[Deprecated(catch_reset is enabled by default) - Use no_reset_catch to disable this]' \
 '--catch-hardfault[Deprecated(catch_hardfault is enabled by default) - Use no_catch_hardfault to disable this]' \
 '--no-catch-reset[Disable reset vector catch if its supported on the target]' \
 '--no-catch-hardfault[Disable hardfault vector catch if its supported on the target]' \
+'--no-catch-svc[Disable SVC vector catch (halts on SVC exception). Only applies to ARMv7-A/R cores]' \
+'--no-catch-hlt[Disable HLT vector catch (halts on UNDEF exception for HLT instruction). Only applies to ARMv7-A/R cores]' \
 '--list[List all tests instead of executing them]' \
 '--exact[If set, filters are matched exactly rather than by substring]' \
 '--ignored[If set, run only ignored tests]' \
 '--include-ignored[If set, run ignored and non-ignored tests]' \
-'--nocapture[]' \
-'--show-output[No-op, ignored. libtest-mimic does not currently capture stdout]' \
+'--nocapture[Show the output of all tests while they run. By default, only the output of failed tests is shown]' \
+'--show-output[No-op, ignored. Flag only exists for CLI compatibility with libtest]' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--disable-progressbars[]' \
 '--disable-double-buffering[Use this flag to disable double-buffering when downloading flash data. If download fails during programming with timeout errors, try this option]' \
 '--restore-unwritten[Enable this flag to restore all bytes erased in the sector erase but not overwritten by any page]' \
-'--preverify[Before flashing, read back all the flashed data to skip flashing if the device is up to date]' \
+'--preverify[Before flashing, compare each erase sector with the image, and skip the sectors that are up to date]' \
 '--verify[After flashing, read back all the flashed data to verify it has been written correctly]' \
 '--chip-erase[Whether to erase the entire chip before downloading]' \
 '--read-flasher-rtt[Whether to read the RTT output from the flash loader, if available]' \
+'--list-rtt[List RTT channels and exit]' \
 '--always-print-stacktrace[Always print the stacktrace on ctrl + c]' \
-'--no-location[Suppress filename and line number information from the rtt log]' \
-'--no-timestamps[Suppress timestamps from the rtt log]' \
-'--rtt-scan-memory[Scan the memory to find the RTT control block]' \
+'--no-location[Suppress filename and line number information]' \
+'--no-timestamps[Suppress timestamps]' \
 '--flash[Flash the ELF before profiling]' \
-'--line-info[Print file and line info for each entry]' \
+'--reset[Reset before profiling]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
@@ -713,7 +730,7 @@ dout\:"Dual Output (2 pins used for data)"))' \
 ':path -- The path to the ELF file to flash and run.
 If the binary uses `embedded-test` each test will be executed in turn. See `TEST OPTIONS` for more configuration options exclusive to this mode.
 If the binary does not use `embedded-test` the binary will be flashed and run normally. See `RUN OPTIONS` for more configuration options exclusive to this mode.:_files' \
-":: :_probe-rs__profile_commands" \
+":: :_probe-rs__subcmd__profile_commands" \
 "*::: :->profile" \
 && ret=0
 
@@ -723,11 +740,37 @@ If the binary does not use `embedded-test` the binary will be flashed and run no
         (( CURRENT += 1 ))
         curcontext="${curcontext%:*:*}:probe-rs-profile-command-$line[3]:"
         case $line[3] in
+            (flat)
+_arguments "${_arguments_options[@]}" : \
+'--core=[Which core to profile]:CORE:_default' \
+'--limit=[Limit the number of entries to output]:LIMIT:_default' \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--line-info[Print file and line info for each entry]' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+":: :_probe-rs__subcmd__profile__subcmd__flat_commands" \
+"*::: :->flat" \
+&& ret=0
+
+    case $state in
+    (flat)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-flat-command-$line[1]:"
+        case $line[1] in
             (naive)
 _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -739,6 +782,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -752,6 +797,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -760,7 +807,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__profile__help_commands" \
+":: :_probe-rs__subcmd__profile__subcmd__flat__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -768,7 +815,7 @@ _arguments "${_arguments_options[@]}" : \
     (help)
         words=($line[1] "${words[@]}")
         (( CURRENT += 1 ))
-        curcontext="${curcontext%:*:*}:probe-rs-profile-help-command-$line[1]:"
+        curcontext="${curcontext%:*:*}:probe-rs-profile-flat-help-command-$line[1]:"
         case $line[1] in
             (naive)
 _arguments "${_arguments_options[@]}" : \
@@ -794,25 +841,205 @@ esac
     ;;
 esac
 ;;
+(callstack)
+_arguments "${_arguments_options[@]}" : \
+'--rate=[Target sampling rate, in Hz. Higher frequencies will have a larger impact on execution and so will be less representative of true behaviour. If the rate is set too high it may not be achieved]:RATE:_default' \
+'*--cores=[Comma separated list of cores to profile, numbered from 0. If more than one is specified then the list of cores will be cycled through, with a single core sampled at each interval]:CORES:_default' \
+'--output-format=[Output format]:OUTPUT_FORMAT:((firefox-profiler\:"Firefox profiler output format that can be opened using\: samply load probe-rs-profile.json.gz"))' \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+":: :_probe-rs__subcmd__profile__subcmd__callstack_commands" \
+"*::: :->callstack" \
+&& ret=0
+
+    case $state in
+    (callstack)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-callstack-command-$line[1]:"
+        case $line[1] in
+            (naive-dwarf)
+_arguments "${_arguments_options[@]}" : \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+&& ret=0
+;;
+(naive-frame-pointer)
+_arguments "${_arguments_options[@]}" : \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-callstack-help-command-$line[1]:"
+        case $line[1] in
+            (naive-dwarf)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(naive-frame-pointer)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__profile__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-help-command-$line[1]:"
+        case $line[1] in
+            (flat)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__profile__subcmd__help__subcmd__flat_commands" \
+"*::: :->flat" \
+&& ret=0
+
+    case $state in
+    (flat)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-help-flat-command-$line[1]:"
+        case $line[1] in
+            (naive)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(itm)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(pcsr)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(callstack)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack_commands" \
+"*::: :->callstack" \
+&& ret=0
+
+    case $state in
+    (callstack)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-profile-help-callstack-command-$line[1]:"
+        case $line[1] in
+            (naive-dwarf)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(naive-frame-pointer)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+&& ret=0
+;;
 (read)
 _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '-o+[File to output binary data to]:OUTPUT:_files' \
 '--output=[File to output binary data to]:OUTPUT:_files' \
-'-f+[Format of the outputted binary data]:FORMAT:(hex binary)' \
-'--format=[Format of the outputted binary data]:FORMAT:(hex binary)' \
+'-f+[Format of the outputted binary data]:FORMAT:((ihex\:"Intel Hex Format"
+simple-hex\:"Simple list of hexadecimal numbers"
+hex-table\:"Hexadecimal numbers formatted into a table"
+binary\:"The raw binary"))' \
+'--format=[Format of the outputted binary data]:FORMAT:((ihex\:"Intel Hex Format"
+simple-hex\:"Simple list of hexadecimal numbers"
+hex-table\:"Hexadecimal numbers formatted into a table"
+binary\:"The raw binary"))' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -830,16 +1057,19 @@ _arguments "${_arguments_options[@]}" : \
 '--core=[]:CORE:_default' \
 '--chip=[]:CHIP:_default' \
 '--chip-description-path=[]:chip description file path:_files' \
-'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag\]]:PROTOCOL:_default' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
 '--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
 '--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
 '--non-interactive[Disable interactive probe selection]' \
 '--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
-'--dry-run[]' \
 '--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -858,11 +1088,13 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-":: :_probe-rs__complete_commands" \
+":: :_probe-rs__subcmd__complete_commands" \
 "*::: :->complete" \
 && ret=0
 
@@ -877,6 +1109,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '-m[Just print the script to stdout if this flag is active]' \
 '--manual[Just print the script to stdout if this flag is active]' \
@@ -890,6 +1124,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -902,6 +1138,8 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
@@ -911,7 +1149,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__complete__help_commands" \
+":: :_probe-rs__subcmd__complete__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -950,11 +1188,13 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-":: :_probe-rs__mi_commands" \
+":: :_probe-rs__subcmd__mi_commands" \
 "*::: :->mi" \
 && ret=0
 
@@ -969,7 +1209,32 @@ _arguments "${_arguments_options[@]}" : \
 '--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
 '-r+[]::PATH:_files' \
 '--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
 '--preset=[A configuration preset to apply]:PRESET:_default' \
+'--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+&& ret=0
+;;
+(info)
+_arguments "${_arguments_options[@]}" : \
+'--chip=[]:CHIP:_default' \
+'--chip-description-path=[]:chip description file path:_files' \
+'--protocol=[Protocol used to connect to chip. Possible options\: \[swd, jtag, cjtag\]]:PROTOCOL:_default' \
+'--probe=[Use this flag to select a specific probe in the list]:PROBE:_default' \
+'--speed=[The protocol speed in kHz]:SPEED:_default' \
+'--attach-timeout=[How long to wait for a busy probe, in seconds]:seconds:_default' \
+'--log-file=[Location for log file for probe-rs'\''s own debug output]:LOG_FILE:_files' \
+'-r+[]::PATH:_files' \
+'--report=[]::PATH:_files' \
+'--host=[Remote host to connect to]:HOST:_default' \
+'--token=[Authentication token for remote connections]:TOKEN:_default' \
+'--preset=[A configuration preset to apply]:PRESET:_default' \
+'--cycle-power[Whether to cycle usb power before run]' \
+'--non-interactive[Disable interactive probe selection]' \
+'--connect-under-reset[Use this flag to assert the nreset & ntrst pins during attaching the probe to the chip]' \
+'--allow-erase-all[Use this flag to allow all memory, including security keys and 3rd party firmware, to be erased even when it has read-only protection]' \
 '--log-to-folder[Enable logging of probe-rs'\''s own debug data to the default folder. This option is ignored if \`--log-file\` is specified]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
@@ -977,7 +1242,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__mi__help_commands" \
+":: :_probe-rs__subcmd__mi__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -991,6 +1256,10 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(info)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (help)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
@@ -1005,7 +1274,7 @@ esac
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help_commands" \
+":: :_probe-rs__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -1065,7 +1334,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (itm)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help__itm_commands" \
+":: :_probe-rs__subcmd__help__subcmd__itm_commands" \
 "*::: :->itm" \
 && ret=0
 
@@ -1089,7 +1358,7 @@ esac
 ;;
 (chip)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help__chip_commands" \
+":: :_probe-rs__subcmd__help__subcmd__chip_commands" \
 "*::: :->chip" \
 && ret=0
 
@@ -1117,7 +1386,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (profile)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help__profile_commands" \
+":: :_probe-rs__subcmd__help__subcmd__profile_commands" \
 "*::: :->profile" \
 && ret=0
 
@@ -1126,6 +1395,18 @@ _arguments "${_arguments_options[@]}" : \
         words=($line[1] "${words[@]}")
         (( CURRENT += 1 ))
         curcontext="${curcontext%:*:*}:probe-rs-help-profile-command-$line[1]:"
+        case $line[1] in
+            (flat)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__help__subcmd__profile__subcmd__flat_commands" \
+"*::: :->flat" \
+&& ret=0
+
+    case $state in
+    (flat)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-help-profile-flat-command-$line[1]:"
         case $line[1] in
             (naive)
 _arguments "${_arguments_options[@]}" : \
@@ -1143,6 +1424,38 @@ _arguments "${_arguments_options[@]}" : \
     ;;
 esac
 ;;
+(callstack)
+_arguments "${_arguments_options[@]}" : \
+":: :_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack_commands" \
+"*::: :->callstack" \
+&& ret=0
+
+    case $state in
+    (callstack)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:probe-rs-help-profile-callstack-command-$line[1]:"
+        case $line[1] in
+            (naive-dwarf)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(naive-frame-pointer)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(serve)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (read)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
@@ -1153,7 +1466,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (complete)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help__complete_commands" \
+":: :_probe-rs__subcmd__help__subcmd__complete_commands" \
 "*::: :->complete" \
 && ret=0
 
@@ -1181,7 +1494,7 @@ esac
 ;;
 (mi)
 _arguments "${_arguments_options[@]}" : \
-":: :_probe-rs__help__mi_commands" \
+":: :_probe-rs__subcmd__help__subcmd__mi_commands" \
 "*::: :->mi" \
 && ret=0
 
@@ -1192,6 +1505,10 @@ _arguments "${_arguments_options[@]}" : \
         curcontext="${curcontext%:*:*}:probe-rs-help-mi-command-$line[1]:"
         case $line[1] in
             (meta)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(info)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -1231,6 +1548,7 @@ _probe-rs_commands() {
 'chip:Inspect internal registry of supported chips' \
 'benchmark:Measure the throughput of the selected debug probe' \
 'profile:Profile on-target runtime performance of target ELF program' \
+'serve:Start a server that accepts remote connections' \
 'read:Read from target memory address' \
 'write:Write to target memory address' \
 'complete:Install and complete autocomplete scripts' \
@@ -1239,18 +1557,18 @@ _probe-rs_commands() {
     )
     _describe -t commands 'probe-rs commands' commands "$@"
 }
-(( $+functions[_probe-rs__attach_commands] )) ||
-_probe-rs__attach_commands() {
+(( $+functions[_probe-rs__subcmd__attach_commands] )) ||
+_probe-rs__subcmd__attach_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs attach commands' commands "$@"
 }
-(( $+functions[_probe-rs__benchmark_commands] )) ||
-_probe-rs__benchmark_commands() {
+(( $+functions[_probe-rs__subcmd__benchmark_commands] )) ||
+_probe-rs__subcmd__benchmark_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs benchmark commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip_commands] )) ||
-_probe-rs__chip_commands() {
+(( $+functions[_probe-rs__subcmd__chip_commands] )) ||
+_probe-rs__subcmd__chip_commands() {
     local commands; commands=(
 'list:Lists all the available families and their chips with their full' \
 'info:Shows chip properties of a specific chip' \
@@ -1258,8 +1576,8 @@ _probe-rs__chip_commands() {
     )
     _describe -t commands 'probe-rs chip commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__help_commands] )) ||
-_probe-rs__chip__help_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__help_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__help_commands() {
     local commands; commands=(
 'list:Lists all the available families and their chips with their full' \
 'info:Shows chip properties of a specific chip' \
@@ -1267,33 +1585,33 @@ _probe-rs__chip__help_commands() {
     )
     _describe -t commands 'probe-rs chip help commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__help__help_commands] )) ||
-_probe-rs__chip__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs chip help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__help__info_commands] )) ||
-_probe-rs__chip__help__info_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__help__subcmd__info_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__help__subcmd__info_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs chip help info commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__help__list_commands] )) ||
-_probe-rs__chip__help__list_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__help__subcmd__list_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__help__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs chip help list commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__info_commands] )) ||
-_probe-rs__chip__info_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__info_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__info_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs chip info commands' commands "$@"
 }
-(( $+functions[_probe-rs__chip__list_commands] )) ||
-_probe-rs__chip__list_commands() {
+(( $+functions[_probe-rs__subcmd__chip__subcmd__list_commands] )) ||
+_probe-rs__subcmd__chip__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs chip list commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete_commands] )) ||
-_probe-rs__complete_commands() {
+(( $+functions[_probe-rs__subcmd__complete_commands] )) ||
+_probe-rs__subcmd__complete_commands() {
     local commands; commands=(
 'install:Installs the autocomplete script for the correct shell' \
 'probe-list:Lists the probes that are currently plugged in in a way that the shell understands' \
@@ -1302,13 +1620,13 @@ _probe-rs__complete_commands() {
     )
     _describe -t commands 'probe-rs complete commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__chip-list_commands] )) ||
-_probe-rs__complete__chip-list_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__chip-list_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__chip-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete chip-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__help_commands] )) ||
-_probe-rs__complete__help_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__help_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__help_commands() {
     local commands; commands=(
 'install:Installs the autocomplete script for the correct shell' \
 'probe-list:Lists the probes that are currently plugged in in a way that the shell understands' \
@@ -1317,63 +1635,63 @@ _probe-rs__complete__help_commands() {
     )
     _describe -t commands 'probe-rs complete help commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__help__chip-list_commands] )) ||
-_probe-rs__complete__help__chip-list_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__help__subcmd__chip-list_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__help__subcmd__chip-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete help chip-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__help__help_commands] )) ||
-_probe-rs__complete__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__help__install_commands] )) ||
-_probe-rs__complete__help__install_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__help__subcmd__install_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__help__subcmd__install_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete help install commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__help__probe-list_commands] )) ||
-_probe-rs__complete__help__probe-list_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__help__subcmd__probe-list_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__help__subcmd__probe-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete help probe-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__install_commands] )) ||
-_probe-rs__complete__install_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__install_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__install_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete install commands' commands "$@"
 }
-(( $+functions[_probe-rs__complete__probe-list_commands] )) ||
-_probe-rs__complete__probe-list_commands() {
+(( $+functions[_probe-rs__subcmd__complete__subcmd__probe-list_commands] )) ||
+_probe-rs__subcmd__complete__subcmd__probe-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs complete probe-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__dap-server_commands] )) ||
-_probe-rs__dap-server_commands() {
+(( $+functions[_probe-rs__subcmd__dap-server_commands] )) ||
+_probe-rs__subcmd__dap-server_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs dap-server commands' commands "$@"
 }
-(( $+functions[_probe-rs__debug_commands] )) ||
-_probe-rs__debug_commands() {
+(( $+functions[_probe-rs__subcmd__debug_commands] )) ||
+_probe-rs__subcmd__debug_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs debug commands' commands "$@"
 }
-(( $+functions[_probe-rs__download_commands] )) ||
-_probe-rs__download_commands() {
+(( $+functions[_probe-rs__subcmd__download_commands] )) ||
+_probe-rs__subcmd__download_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs download commands' commands "$@"
 }
-(( $+functions[_probe-rs__erase_commands] )) ||
-_probe-rs__erase_commands() {
+(( $+functions[_probe-rs__subcmd__erase_commands] )) ||
+_probe-rs__subcmd__erase_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs erase commands' commands "$@"
 }
-(( $+functions[_probe-rs__gdb_commands] )) ||
-_probe-rs__gdb_commands() {
+(( $+functions[_probe-rs__subcmd__gdb_commands] )) ||
+_probe-rs__subcmd__gdb_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs gdb commands' commands "$@"
 }
-(( $+functions[_probe-rs__help_commands] )) ||
-_probe-rs__help_commands() {
+(( $+functions[_probe-rs__subcmd__help_commands] )) ||
+_probe-rs__subcmd__help_commands() {
     local commands; commands=(
 'dap-server:Debug Adapter Protocol (DAP) server. See <https\://probe.rs/docs/tools/debugger/>' \
 'list:List all connected debug probes' \
@@ -1391,6 +1709,7 @@ _probe-rs__help_commands() {
 'chip:Inspect internal registry of supported chips' \
 'benchmark:Measure the throughput of the selected debug probe' \
 'profile:Profile on-target runtime performance of target ELF program' \
+'serve:Start a server that accepts remote connections' \
 'read:Read from target memory address' \
 'write:Write to target memory address' \
 'complete:Install and complete autocomplete scripts' \
@@ -1399,36 +1718,36 @@ _probe-rs__help_commands() {
     )
     _describe -t commands 'probe-rs help commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__attach_commands] )) ||
-_probe-rs__help__attach_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__attach_commands] )) ||
+_probe-rs__subcmd__help__subcmd__attach_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help attach commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__benchmark_commands] )) ||
-_probe-rs__help__benchmark_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__benchmark_commands] )) ||
+_probe-rs__subcmd__help__subcmd__benchmark_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help benchmark commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__chip_commands] )) ||
-_probe-rs__help__chip_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__chip_commands] )) ||
+_probe-rs__subcmd__help__subcmd__chip_commands() {
     local commands; commands=(
 'list:Lists all the available families and their chips with their full' \
 'info:Shows chip properties of a specific chip' \
     )
     _describe -t commands 'probe-rs help chip commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__chip__info_commands] )) ||
-_probe-rs__help__chip__info_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__chip__subcmd__info_commands] )) ||
+_probe-rs__subcmd__help__subcmd__chip__subcmd__info_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help chip info commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__chip__list_commands] )) ||
-_probe-rs__help__chip__list_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__chip__subcmd__list_commands] )) ||
+_probe-rs__subcmd__help__subcmd__chip__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help chip list commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__complete_commands] )) ||
-_probe-rs__help__complete_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__complete_commands] )) ||
+_probe-rs__subcmd__help__subcmd__complete_commands() {
     local commands; commands=(
 'install:Installs the autocomplete script for the correct shell' \
 'probe-list:Lists the probes that are currently plugged in in a way that the shell understands' \
@@ -1436,152 +1755,189 @@ _probe-rs__help__complete_commands() {
     )
     _describe -t commands 'probe-rs help complete commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__complete__chip-list_commands] )) ||
-_probe-rs__help__complete__chip-list_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__complete__subcmd__chip-list_commands] )) ||
+_probe-rs__subcmd__help__subcmd__complete__subcmd__chip-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help complete chip-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__complete__install_commands] )) ||
-_probe-rs__help__complete__install_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__complete__subcmd__install_commands] )) ||
+_probe-rs__subcmd__help__subcmd__complete__subcmd__install_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help complete install commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__complete__probe-list_commands] )) ||
-_probe-rs__help__complete__probe-list_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__complete__subcmd__probe-list_commands] )) ||
+_probe-rs__subcmd__help__subcmd__complete__subcmd__probe-list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help complete probe-list commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__dap-server_commands] )) ||
-_probe-rs__help__dap-server_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__dap-server_commands] )) ||
+_probe-rs__subcmd__help__subcmd__dap-server_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help dap-server commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__debug_commands] )) ||
-_probe-rs__help__debug_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__debug_commands] )) ||
+_probe-rs__subcmd__help__subcmd__debug_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help debug commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__download_commands] )) ||
-_probe-rs__help__download_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__download_commands] )) ||
+_probe-rs__subcmd__help__subcmd__download_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help download commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__erase_commands] )) ||
-_probe-rs__help__erase_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__erase_commands] )) ||
+_probe-rs__subcmd__help__subcmd__erase_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help erase commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__gdb_commands] )) ||
-_probe-rs__help__gdb_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__gdb_commands] )) ||
+_probe-rs__subcmd__help__subcmd__gdb_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help gdb commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__help_commands] )) ||
-_probe-rs__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__info_commands] )) ||
-_probe-rs__help__info_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__info_commands] )) ||
+_probe-rs__subcmd__help__subcmd__info_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help info commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__itm_commands] )) ||
-_probe-rs__help__itm_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__help__subcmd__itm_commands() {
     local commands; commands=(
 'memory:Direct ITM data to Embedded Trace Buffer/FIFO (ETB/ETF) for extraction' \
 'swo:Direct ITM traffic out the TRACESWO pin for reception by the probe' \
     )
     _describe -t commands 'probe-rs help itm commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__itm__memory_commands] )) ||
-_probe-rs__help__itm__memory_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__itm__subcmd__memory_commands] )) ||
+_probe-rs__subcmd__help__subcmd__itm__subcmd__memory_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help itm memory commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__itm__swo_commands] )) ||
-_probe-rs__help__itm__swo_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__itm__subcmd__swo_commands] )) ||
+_probe-rs__subcmd__help__subcmd__itm__subcmd__swo_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help itm swo commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__list_commands] )) ||
-_probe-rs__help__list_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__list_commands] )) ||
+_probe-rs__subcmd__help__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help list commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__mi_commands] )) ||
-_probe-rs__help__mi_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__mi_commands] )) ||
+_probe-rs__subcmd__help__subcmd__mi_commands() {
     local commands; commands=(
-'meta:' \
+'meta:Print probe-rs version and build metadata as JSON' \
+'info:Print detected target device information as JSON' \
     )
     _describe -t commands 'probe-rs help mi commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__mi__meta_commands] )) ||
-_probe-rs__help__mi__meta_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__mi__subcmd__info_commands] )) ||
+_probe-rs__subcmd__help__subcmd__mi__subcmd__info_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs help mi info commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__mi__subcmd__meta_commands] )) ||
+_probe-rs__subcmd__help__subcmd__mi__subcmd__meta_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help mi meta commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__profile_commands] )) ||
-_probe-rs__help__profile_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile_commands() {
+    local commands; commands=(
+'flat:Faster flat profiling that only records currently executing function' \
+'callstack:Slower callstack profiling that records the executing function and all callers' \
+    )
+    _describe -t commands 'probe-rs help profile commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack_commands() {
+    local commands; commands=(
+'naive-dwarf:Naively (halt -> walk -> resume) unwind callstack using DWARF debug information' \
+'naive-frame-pointer:Naively (halt -> walk -> resume) walk callstack using frame pointers and frame record chain. You should ensure the program was compiled with frame pointers enabled. For rust, set the codegen option force-frame-pointers=yes. For C/C++ gcc/clang, set -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer' \
+    )
+    _describe -t commands 'probe-rs help profile callstack commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack__subcmd__naive-dwarf_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack__subcmd__naive-dwarf_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs help profile callstack naive-dwarf commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack__subcmd__naive-frame-pointer_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__callstack__subcmd__naive-frame-pointer_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs help profile callstack naive-frame-pointer commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__flat_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__flat_commands() {
     local commands; commands=(
 'naive:Naive, Halt -> Read PC -> Resume profiler' \
 'itm:Use the Itm port to profile the chip (ARM only)' \
 'pcsr:Use the DWT_PCSR to profile the chip (ARM only)' \
     )
-    _describe -t commands 'probe-rs help profile commands' commands "$@"
+    _describe -t commands 'probe-rs help profile flat commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__profile__itm_commands] )) ||
-_probe-rs__help__profile__itm_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__itm_commands() {
     local commands; commands=()
-    _describe -t commands 'probe-rs help profile itm commands' commands "$@"
+    _describe -t commands 'probe-rs help profile flat itm commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__profile__naive_commands] )) ||
-_probe-rs__help__profile__naive_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__naive_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__naive_commands() {
     local commands; commands=()
-    _describe -t commands 'probe-rs help profile naive commands' commands "$@"
+    _describe -t commands 'probe-rs help profile flat naive commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__profile__pcsr_commands] )) ||
-_probe-rs__help__profile__pcsr_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__pcsr_commands] )) ||
+_probe-rs__subcmd__help__subcmd__profile__subcmd__flat__subcmd__pcsr_commands() {
     local commands; commands=()
-    _describe -t commands 'probe-rs help profile pcsr commands' commands "$@"
+    _describe -t commands 'probe-rs help profile flat pcsr commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__read_commands] )) ||
-_probe-rs__help__read_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__read_commands] )) ||
+_probe-rs__subcmd__help__subcmd__read_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help read commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__reset_commands] )) ||
-_probe-rs__help__reset_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__reset_commands] )) ||
+_probe-rs__subcmd__help__subcmd__reset_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help reset commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__run_commands] )) ||
-_probe-rs__help__run_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__run_commands] )) ||
+_probe-rs__subcmd__help__subcmd__run_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help run commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__trace_commands] )) ||
-_probe-rs__help__trace_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__serve_commands] )) ||
+_probe-rs__subcmd__help__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs help serve commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__help__subcmd__trace_commands] )) ||
+_probe-rs__subcmd__help__subcmd__trace_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help trace commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__verify_commands] )) ||
-_probe-rs__help__verify_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__verify_commands] )) ||
+_probe-rs__subcmd__help__subcmd__verify_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help verify commands' commands "$@"
 }
-(( $+functions[_probe-rs__help__write_commands] )) ||
-_probe-rs__help__write_commands() {
+(( $+functions[_probe-rs__subcmd__help__subcmd__write_commands] )) ||
+_probe-rs__subcmd__help__subcmd__write_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs help write commands' commands "$@"
 }
-(( $+functions[_probe-rs__info_commands] )) ||
-_probe-rs__info_commands() {
+(( $+functions[_probe-rs__subcmd__info_commands] )) ||
+_probe-rs__subcmd__info_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs info commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm_commands] )) ||
-_probe-rs__itm_commands() {
+(( $+functions[_probe-rs__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__itm_commands() {
     local commands; commands=(
 'memory:Direct ITM data to Embedded Trace Buffer/FIFO (ETB/ETF) for extraction' \
 'swo:Direct ITM traffic out the TRACESWO pin for reception by the probe' \
@@ -1589,8 +1945,8 @@ _probe-rs__itm_commands() {
     )
     _describe -t commands 'probe-rs itm commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__help_commands] )) ||
-_probe-rs__itm__help_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__help_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__help_commands() {
     local commands; commands=(
 'memory:Direct ITM data to Embedded Trace Buffer/FIFO (ETB/ETF) for extraction' \
 'swo:Direct ITM traffic out the TRACESWO pin for reception by the probe' \
@@ -1598,149 +1954,274 @@ _probe-rs__itm__help_commands() {
     )
     _describe -t commands 'probe-rs itm help commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__help__help_commands] )) ||
-_probe-rs__itm__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs itm help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__help__memory_commands] )) ||
-_probe-rs__itm__help__memory_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__help__subcmd__memory_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__help__subcmd__memory_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs itm help memory commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__help__swo_commands] )) ||
-_probe-rs__itm__help__swo_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__help__subcmd__swo_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__help__subcmd__swo_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs itm help swo commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__memory_commands] )) ||
-_probe-rs__itm__memory_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__memory_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__memory_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs itm memory commands' commands "$@"
 }
-(( $+functions[_probe-rs__itm__swo_commands] )) ||
-_probe-rs__itm__swo_commands() {
+(( $+functions[_probe-rs__subcmd__itm__subcmd__swo_commands] )) ||
+_probe-rs__subcmd__itm__subcmd__swo_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs itm swo commands' commands "$@"
 }
-(( $+functions[_probe-rs__list_commands] )) ||
-_probe-rs__list_commands() {
+(( $+functions[_probe-rs__subcmd__list_commands] )) ||
+_probe-rs__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs list commands' commands "$@"
 }
-(( $+functions[_probe-rs__mi_commands] )) ||
-_probe-rs__mi_commands() {
+(( $+functions[_probe-rs__subcmd__mi_commands] )) ||
+_probe-rs__subcmd__mi_commands() {
     local commands; commands=(
-'meta:' \
+'meta:Print probe-rs version and build metadata as JSON' \
+'info:Print detected target device information as JSON' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'probe-rs mi commands' commands "$@"
 }
-(( $+functions[_probe-rs__mi__help_commands] )) ||
-_probe-rs__mi__help_commands() {
+(( $+functions[_probe-rs__subcmd__mi__subcmd__help_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__help_commands() {
     local commands; commands=(
-'meta:' \
+'meta:Print probe-rs version and build metadata as JSON' \
+'info:Print detected target device information as JSON' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'probe-rs mi help commands' commands "$@"
 }
-(( $+functions[_probe-rs__mi__help__help_commands] )) ||
-_probe-rs__mi__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__mi__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs mi help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__mi__help__meta_commands] )) ||
-_probe-rs__mi__help__meta_commands() {
+(( $+functions[_probe-rs__subcmd__mi__subcmd__help__subcmd__info_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__help__subcmd__info_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs mi help info commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__mi__subcmd__help__subcmd__meta_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__help__subcmd__meta_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs mi help meta commands' commands "$@"
 }
-(( $+functions[_probe-rs__mi__meta_commands] )) ||
-_probe-rs__mi__meta_commands() {
+(( $+functions[_probe-rs__subcmd__mi__subcmd__info_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__info_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs mi info commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__mi__subcmd__meta_commands] )) ||
+_probe-rs__subcmd__mi__subcmd__meta_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs mi meta commands' commands "$@"
 }
-(( $+functions[_probe-rs__profile_commands] )) ||
-_probe-rs__profile_commands() {
+(( $+functions[_probe-rs__subcmd__profile_commands] )) ||
+_probe-rs__subcmd__profile_commands() {
     local commands; commands=(
-'naive:Naive, Halt -> Read PC -> Resume profiler' \
-'itm:Use the Itm port to profile the chip (ARM only)' \
-'pcsr:Use the DWT_PCSR to profile the chip (ARM only)' \
+'flat:Faster flat profiling that only records currently executing function' \
+'callstack:Slower callstack profiling that records the executing function and all callers' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'probe-rs profile commands' commands "$@"
 }
-(( $+functions[_probe-rs__profile__help_commands] )) ||
-_probe-rs__profile__help_commands() {
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack_commands() {
+    local commands; commands=(
+'naive-dwarf:Naively (halt -> walk -> resume) unwind callstack using DWARF debug information' \
+'naive-frame-pointer:Naively (halt -> walk -> resume) walk callstack using frame pointers and frame record chain. You should ensure the program was compiled with frame pointers enabled. For rust, set the codegen option force-frame-pointers=yes. For C/C++ gcc/clang, set -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'probe-rs profile callstack commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help_commands() {
+    local commands; commands=(
+'naive-dwarf:Naively (halt -> walk -> resume) unwind callstack using DWARF debug information' \
+'naive-frame-pointer:Naively (halt -> walk -> resume) walk callstack using frame pointers and frame record chain. You should ensure the program was compiled with frame pointers enabled. For rust, set the codegen option force-frame-pointers=yes. For C/C++ gcc/clang, set -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'probe-rs profile callstack help commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile callstack help help commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__naive-dwarf_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__naive-dwarf_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile callstack help naive-dwarf commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__naive-frame-pointer_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__help__subcmd__naive-frame-pointer_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile callstack help naive-frame-pointer commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__naive-dwarf_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__naive-dwarf_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile callstack naive-dwarf commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__callstack__subcmd__naive-frame-pointer_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__callstack__subcmd__naive-frame-pointer_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile callstack naive-frame-pointer commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat_commands() {
     local commands; commands=(
 'naive:Naive, Halt -> Read PC -> Resume profiler' \
 'itm:Use the Itm port to profile the chip (ARM only)' \
 'pcsr:Use the DWT_PCSR to profile the chip (ARM only)' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
+    _describe -t commands 'probe-rs profile flat commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__help_commands() {
+    local commands; commands=(
+'naive:Naive, Halt -> Read PC -> Resume profiler' \
+'itm:Use the Itm port to profile the chip (ARM only)' \
+'pcsr:Use the DWT_PCSR to profile the chip (ARM only)' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'probe-rs profile flat help commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat help help commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__itm_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat help itm commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__naive_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__naive_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat help naive commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__pcsr_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__help__subcmd__pcsr_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat help pcsr commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__itm_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat itm commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__naive_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__naive_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat naive commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__flat__subcmd__pcsr_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__flat__subcmd__pcsr_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile flat pcsr commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help_commands() {
+    local commands; commands=(
+'flat:Faster flat profiling that only records currently executing function' \
+'callstack:Slower callstack profiling that records the executing function and all callers' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
     _describe -t commands 'probe-rs profile help commands' commands "$@"
 }
-(( $+functions[_probe-rs__profile__help__help_commands] )) ||
-_probe-rs__profile__help__help_commands() {
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack_commands() {
+    local commands; commands=(
+'naive-dwarf:Naively (halt -> walk -> resume) unwind callstack using DWARF debug information' \
+'naive-frame-pointer:Naively (halt -> walk -> resume) walk callstack using frame pointers and frame record chain. You should ensure the program was compiled with frame pointers enabled. For rust, set the codegen option force-frame-pointers=yes. For C/C++ gcc/clang, set -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer' \
+    )
+    _describe -t commands 'probe-rs profile help callstack commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack__subcmd__naive-dwarf_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack__subcmd__naive-dwarf_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile help callstack naive-dwarf commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack__subcmd__naive-frame-pointer_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__callstack__subcmd__naive-frame-pointer_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile help callstack naive-frame-pointer commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__flat_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__flat_commands() {
+    local commands; commands=(
+'naive:Naive, Halt -> Read PC -> Resume profiler' \
+'itm:Use the Itm port to profile the chip (ARM only)' \
+'pcsr:Use the DWT_PCSR to profile the chip (ARM only)' \
+    )
+    _describe -t commands 'probe-rs profile help flat commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__itm_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__itm_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile help flat itm commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__naive_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__naive_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile help flat naive commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__pcsr_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__flat__subcmd__pcsr_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs profile help flat pcsr commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__profile__subcmd__help__subcmd__help_commands] )) ||
+_probe-rs__subcmd__profile__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs profile help help commands' commands "$@"
 }
-(( $+functions[_probe-rs__profile__help__itm_commands] )) ||
-_probe-rs__profile__help__itm_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile help itm commands' commands "$@"
-}
-(( $+functions[_probe-rs__profile__help__naive_commands] )) ||
-_probe-rs__profile__help__naive_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile help naive commands' commands "$@"
-}
-(( $+functions[_probe-rs__profile__help__pcsr_commands] )) ||
-_probe-rs__profile__help__pcsr_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile help pcsr commands' commands "$@"
-}
-(( $+functions[_probe-rs__profile__itm_commands] )) ||
-_probe-rs__profile__itm_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile itm commands' commands "$@"
-}
-(( $+functions[_probe-rs__profile__naive_commands] )) ||
-_probe-rs__profile__naive_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile naive commands' commands "$@"
-}
-(( $+functions[_probe-rs__profile__pcsr_commands] )) ||
-_probe-rs__profile__pcsr_commands() {
-    local commands; commands=()
-    _describe -t commands 'probe-rs profile pcsr commands' commands "$@"
-}
-(( $+functions[_probe-rs__read_commands] )) ||
-_probe-rs__read_commands() {
+(( $+functions[_probe-rs__subcmd__read_commands] )) ||
+_probe-rs__subcmd__read_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs read commands' commands "$@"
 }
-(( $+functions[_probe-rs__reset_commands] )) ||
-_probe-rs__reset_commands() {
+(( $+functions[_probe-rs__subcmd__reset_commands] )) ||
+_probe-rs__subcmd__reset_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs reset commands' commands "$@"
 }
-(( $+functions[_probe-rs__run_commands] )) ||
-_probe-rs__run_commands() {
+(( $+functions[_probe-rs__subcmd__run_commands] )) ||
+_probe-rs__subcmd__run_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs run commands' commands "$@"
 }
-(( $+functions[_probe-rs__trace_commands] )) ||
-_probe-rs__trace_commands() {
+(( $+functions[_probe-rs__subcmd__serve_commands] )) ||
+_probe-rs__subcmd__serve_commands() {
+    local commands; commands=()
+    _describe -t commands 'probe-rs serve commands' commands "$@"
+}
+(( $+functions[_probe-rs__subcmd__trace_commands] )) ||
+_probe-rs__subcmd__trace_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs trace commands' commands "$@"
 }
-(( $+functions[_probe-rs__verify_commands] )) ||
-_probe-rs__verify_commands() {
+(( $+functions[_probe-rs__subcmd__verify_commands] )) ||
+_probe-rs__subcmd__verify_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs verify commands' commands "$@"
 }
-(( $+functions[_probe-rs__write_commands] )) ||
-_probe-rs__write_commands() {
+(( $+functions[_probe-rs__subcmd__write_commands] )) ||
+_probe-rs__subcmd__write_commands() {
     local commands; commands=()
     _describe -t commands 'probe-rs write commands' commands "$@"
 }

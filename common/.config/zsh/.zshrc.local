@@ -86,5 +86,3 @@ export _ZO_MAXAGE=5000
 #
 #
 safe_source zoxide init zsh
-safe_source atuin init zsh
-has wt && eval "$(command wt config shell init zsh)"
