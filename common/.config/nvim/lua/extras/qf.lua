@@ -69,12 +69,6 @@ require('trouble').setup {
     },
 }
 
-if FzfLua ~= nil then
-    local actions = require("trouble.sources.fzf").actions
-    FzfLua.setup(
-        { files = { actions = { ["ctrl-t"] = actions.open } } }
-    )
-end
 require('quicker').setup {
     highlight = {
         -- Use treesitter highlighting
