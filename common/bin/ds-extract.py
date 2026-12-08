@@ -2,14 +2,29 @@
 # /// script
 # requires-python = ">=3.13"
 # dependencies = [
-#   "docling>=2.0",
-#   "pandas>=2.0",
-#   "rich>=13.0",
-#   "tabulate>=0.9",
-#   "mdformat>=0.7",
-#   "mdformat-gfm>=0.4",
+#   "docling",
+#   "torch",
+#   "torchvision",
+#   "pandas",
+#   "rich",
+#   "tabulate",
+#   "mdformat",
+#   "mdformat-gfm",
 #   "attrs",
 #   "cyclopts",
+# ]
+#
+# [[tool.uv.index]]
+# name = "pytorch-cu130"
+# url = "https://download.pytorch.org/whl/cu130"
+# explicit = true
+#
+# [tool.uv.sources]
+# torch = [
+#         { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
+# ]
+# torchvision = [
+#         { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
 # ]
 # ///
 
@@ -58,7 +73,6 @@ console = Console()
 log = logging.getLogger("ds-extract")
 
 
-@cyclopts.Parameter(converter="parse_page")
 @attrs.frozen
 class PageRange:
     start: int
@@ -67,7 +81,7 @@ class PageRange:
     @cyclopts.Parameter(n_tokens=1, accepts_keys=False)
     @classmethod
     def parse_page(cls, tokens):
-        """Parse a coordinate string like '10,20' into a Point."""
+        """Parse '10-20' or '10,20' into a PageRange."""
         if tokens[0] and (input_tok := tokens[0].value):
             delimeter = "," if "," in input_tok else "-"
             a, b = input_tok.split(delimeter, 1)
@@ -877,8 +891,8 @@ page_ranges = cyclopts.Group(
 def main(  # ruff: ignore[too-many-arguments]
     input_pdf: Path,
     *,
-    text: Annotated[PageRange | None, cyclopts.Parameter(group=page_ranges)] = None,
-    registers: Annotated[PageRange | None, cyclopts.Parameter(group=page_ranges)] = None,
+    text: Annotated[PageRange | None, cyclopts.Parameter(group=page_ranges, converter=PageRange.parse_page)] = None,
+    registers: Annotated[PageRange | None, cyclopts.Parameter(group=page_ranges, converter=PageRange.parse_page)] = None,
     output: Annotated[
         Path | None,
         cyclopts.Parameter(
