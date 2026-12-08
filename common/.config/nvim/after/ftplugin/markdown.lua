@@ -19,5 +19,4 @@
 -- vim.cmd 'setlocal spell wrap'
 
 -- Fold with tree-sitter
-vim.cmd 'setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr() foldlevelstart=4'
-vim.cmd 'setlocal textwidth=0'
+vim.bo.textwidth = 100
