@@ -1,7 +1,7 @@
 -- https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- Order matters: tag everything, let apps.lua opt out, then apply opacity.
 
-local h = require("lua.helpers")
+local h = require("helpers")
 local window = h.window
 
 window(".*", { suppress_event = "maximize" })
@@ -14,10 +14,10 @@ window({
   xwayland = true,
   float = true,
   fullscreen = false,
-  pin = false,
+  pin = false
 }, { no_focus = true })
 
-require("lua.apps")
+require("apps")
 
 window({ tag = "default-opacity" }, { opacity = "0.97 0.9" })
 

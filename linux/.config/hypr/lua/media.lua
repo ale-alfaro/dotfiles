@@ -1,5 +1,5 @@
 -- Laptop multimedia keys for volume and LCD brightness (with OSD)
-local h = require("lua.helpers")
+local h = require("helpers")
 local bind = h.bind
 
 local held = { locked = true, repeating = true }

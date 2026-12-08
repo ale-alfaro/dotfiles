@@ -5,22 +5,22 @@
 local home = os.getenv("HOME")
 
 -- Modules live in ~/.config/hypr/lua/, required as "lua.<name>".
-package.path = home .. "/.config/hypr/?.lua;" .. package.path
+package.path = home .. "/dotfiles/linux/.config/hypr/lua/?.lua;" .. package.path
 
-local h = require("lua.helpers")
+local h = require("helpers")
 
-require("lua.env")
-require("lua.input")
-require("lua.looknfeel")
-require("lua.rules")
-require("lua.bindings")
-require("lua.media")
-require("lua.autostart")
+require("env")
+require("input")
+require("looknfeel")
+require("rules")
+require("bindings")
+require("media")
+require("autostart")
 
 -- Machine-specific: present on the laptop, absent on the desktop.
-h.optional("lua.hw")
+h.optional("hw")
 
 -- Dump the hl API this build actually exposes, so the config can stop guessing.
 if os.getenv("HYPR_LUA_PROBE") then
-  require("lua.probe")
+  require("probe")
 end

@@ -1,4 +1,4 @@
-local h = require("lua.helpers")
+local h = require("helpers")
 local home = os.getenv("HOME")
 
 h.uwsm_on_start("hyprsunset")

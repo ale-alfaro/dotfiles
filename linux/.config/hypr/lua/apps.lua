@@ -2,11 +2,16 @@
 -- Dropped: davinci-resolve, geforce, jetbrains, moonlight, qemu, retroarch,
 -- steam, telegram, typora, hyprshot, webcam-overlay.
 
-local h = require("lua.helpers")
+local h = require("helpers")
 local window = h.window
 
 -- Browsers opt out of the blanket opacity and set their own.
-window("((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)", { tag = "+chromium-based-browser" })
+window(
+  "((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)",
+  {
+    tag = "+chromium-based-browser"
+  }
+)
 window("([fF]irefox|zen|librewolf)", { tag = "+firefox-based-browser" })
 window({ tag = "chromium-based-browser" }, { tag = "-default-opacity" })
 window({ tag = "firefox-based-browser" }, { tag = "-default-opacity" })
@@ -34,11 +39,16 @@ window("^(Bitwarden)$", { tag = "+floating-window" })
 window({ tag = "floating-window" }, { float = true })
 window({ tag = "floating-window" }, { center = true })
 window({ tag = "floating-window" }, { size = { 875, 600 } })
-window("(org.omarchy.btop|org.omarchy.terminal|org.omarchy.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Evince|com.gabm.satty|Omarchy|About|TUI.float|imv|mpv)", { tag = "+floating-window" })
+window(
+  "(org.omarchy.btop|org.omarchy.terminal|org.omarchy.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Evince|com.gabm.satty|Omarchy|About|TUI.float|imv|mpv)",
+  {
+    tag = "+floating-window"
+  }
+)
 window("xdg-desktop-portal-gtk", { tag = "+floating-window" })
 window({
   class = "(sublime_text|DesktopEditors|org.gnome.Nautilus)",
-  title = "^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[Cc]hoose.*)",
+  title = "^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[Cc]hoose.*)"
 }, { tag = "+floating-window" })
 
 -- No transparency on media windows.

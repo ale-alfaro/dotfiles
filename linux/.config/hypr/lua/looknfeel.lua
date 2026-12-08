@@ -2,7 +2,7 @@
 -- folded in (rounding, dim_inactive, dim_strength). One layer, not three.
 -- https://wiki.hypr.land/Configuring/Basics/Variables/
 
-local theme = require("lua.theme")
+local theme = require("theme")
 
 hl.config({
   general = {
@@ -12,12 +12,12 @@ hl.config({
 
     col = {
       active_border = theme.active,
-      inactive_border = theme.inactive,
+      inactive_border = theme.inactive
     },
 
     resize_on_border = false,
     allow_tearing = false,
-    layout = "dwindle",
+    layout = "dwindle"
   },
 
   decoration = {
@@ -30,7 +30,7 @@ hl.config({
       enabled = true,
       range = 2,
       render_power = 3,
-      color = "rgba(1a1a1aee)",
+      color = "rgba(1a1a1aee)"
     },
 
     blur = {
@@ -39,8 +39,8 @@ hl.config({
       passes = 2,
       special = true,
       brightness = 0.60,
-      contrast = 0.75,
-    },
+      contrast = 0.75
+    }
   },
 
   group = {
@@ -48,7 +48,7 @@ hl.config({
       border_active = theme.active,
       border_inactive = theme.inactive,
       border_locked_active = theme.active,
-      border_locked_inactive = theme.inactive,
+      border_locked_inactive = theme.inactive
     },
 
     groupbar = {
@@ -65,29 +65,29 @@ hl.config({
       text_color_inactive = "rgba(ffffff90)",
       col = {
         active = "rgba(00000040)",
-        inactive = "rgba(00000020)",
+        inactive = "rgba(00000020)"
       },
       gradients = true,
       gradient_rounding = 0,
-      gradient_round_only_edges = false,
-    },
+      gradient_round_only_edges = false
+    }
   },
 
   animations = {
-    enabled = true,
+    enabled = true
   },
 
   dwindle = {
     preserve_split = true,
-    force_split = 2,
+    force_split = 2
   },
 
   scrolling = {
-    column_width = 0.49,
+    column_width = 0.49
   },
 
   master = {
-    new_status = "master",
+    new_status = "master"
   },
 
   misc = {
@@ -96,13 +96,13 @@ hl.config({
     disable_scale_notification = true,
     focus_on_activate = true,
     anr_missed_pings = 3,
-    on_focus_under_fullscreen = 1,
+    on_focus_under_fullscreen = 1
   },
 
   cursor = {
     hide_on_key_press = true,
-    warp_on_change_workspace = 1,
-  },
+    warp_on_change_workspace = 1
+  }
 })
 
 -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/

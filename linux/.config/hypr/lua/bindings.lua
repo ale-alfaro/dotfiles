@@ -1,4 +1,4 @@
-local h = require("lua.helpers")
+local h = require("helpers")
 local bind = h.bind
 local home = os.getenv("HOME")
 
@@ -7,11 +7,16 @@ local floatterm = home .. "/dotfiles/linux/bin/floatterm"
 
 -- Essential apps
 bind("SUPER + RETURN", "Terminal", h.uwsm('xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)"'))
-bind("SUPER + SHIFT + RETURN", "Term (sesh picker)", h.uwsm('xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)" zsh -c "mise exec -- sesh picker -i"'))
+bind(
+  "SUPER + SHIFT + RETURN", "Term (sesh picker)",
+  h.uwsm('xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)" zsh -c "sesh picker"')
+)
 bind("SUPER + F", "File manager (cwd)", h.uwsm('nautilus --new-window "$(omarchy-cmd-terminal-cwd)"'))
 bind("SUPER + Z", "Zen-Browser", "omarchy-launch-or-focus zen")
 bind("SUPER + A", "Activity", "omarchy-launch-tui btop")
-bind("SUPER + O", "Obsidian", 'omarchy-launch-or-focus ^obsidian$ "uwsm-app -- obsidian -disable-gpu --enable-wayland-ime"')
+bind(
+  "SUPER + O", "Obsidian", 'omarchy-launch-or-focus ^obsidian$ "uwsm-app -- obsidian -disable-gpu --enable-wayland-ime"'
+)
 bind("SUPER + SLASH", "Passwords", h.uwsm("bitwarden-desktop"))
 bind("SUPER + B", "Browser", "omarchy-launch-browser")
 bind("SUPER + E", "Editor", "omarchy-launch-editor")
@@ -46,7 +51,10 @@ bind("SUPER + SHIFT + CTRL + SPACE", "Theme menu", "omarchy-menu theme")
 -- Window effects
 bind("SUPER + BACKSPACE", "Toggle window transparency", "omarchy-hyprland-active-window-transparency-toggle")
 bind("SUPER + SHIFT + BACKSPACE", "Toggle window gaps", "omarchy-hyprland-window-gaps-toggle")
-bind("SUPER + CTRL + BACKSPACE", "Toggle single-window square aspect", "omarchy-hyprland-window-single-square-aspect-toggle")
+bind(
+  "SUPER + CTRL + BACKSPACE", "Toggle single-window square aspect",
+  "omarchy-hyprland-window-single-square-aspect-toggle"
+)
 
 -- Notifications
 bind("SUPER + COMMA", "Dismiss last notification", "makoctl dismiss")
@@ -59,9 +67,13 @@ bind("SUPER + SHIFT + ALT + COMMA", "Restore last notification", "makoctl restor
 bind("SUPER + CTRL + I", "Toggle locking on idle", "omarchy-toggle-idle")
 bind("SUPER + CTRL + N", "Toggle nightlight", "omarchy-toggle-nightlight")
 bind("SUPER + CTRL + Delete", "Toggle laptop display", "omarchy-hyprland-monitor-internal toggle")
-bind("SUPER + CTRL + ALT + Delete", "Toggle laptop display mirroring", "omarchy-hyprland-monitor-internal-mirror toggle")
+bind(
+  "SUPER + CTRL + ALT + Delete", "Toggle laptop display mirroring", "omarchy-hyprland-monitor-internal-mirror toggle"
+)
 
-bind("switch:on:Lid Switch", nil, "omarchy-hw-external-monitors && omarchy-hyprland-monitor-internal off", { locked = true })
+bind("switch:on:Lid Switch", nil, "omarchy-hw-external-monitors && omarchy-hyprland-monitor-internal off", {
+  locked = true
+})
 bind("switch:off:Lid Switch", nil, "omarchy-hyprland-monitor-internal on", { locked = true })
 
 -- Screenshots and screen recording
@@ -76,13 +88,19 @@ bind("SUPER + SHIFT + L", "Share", "omarchy-menu share")
 
 -- Waybar-less information
 bind("SUPER + CTRL + ALT + T", "Show time", 'notify-send "    $(date +\\"%A %H:%M  —  %d %B W%V %Y\\")"')
-bind("SUPER + CTRL + ALT + B", "Show battery remaining", 'notify-send "󰁹    Battery is at $(omarchy-battery-remaining)%"')
+bind(
+  "SUPER + CTRL + ALT + B", "Show battery remaining",
+  'notify-send "󰁹    Battery is at $(omarchy-battery-remaining)%"'
+)
 
 -- Dictation
 bind("SUPER + D", "Start dictation", "voxtype record toggle")
 
 -- Zoom
-bind("SUPER + CTRL + Z", "Zoom in", "hyprctl keyword cursor:zoom_factor $(hyprctl getoption cursor:zoom_factor -j | jq '.float + 1')")
+bind(
+  "SUPER + CTRL + Z", "Zoom in",
+  "hyprctl keyword cursor:zoom_factor $(hyprctl getoption cursor:zoom_factor -j | jq '.float + 1')"
+)
 bind("SUPER + CTRL + ALT + Z", "Reset zoom", "hyprctl keyword cursor:zoom_factor 1")
 
 -- Universal clipboard. Same dispatcher hyprlang used, so semantics are identical.
@@ -136,6 +154,13 @@ for workspace, monitor in ipairs(workspace_monitor) do
   bind("SUPER + " .. key, "Switch to workspace " .. workspace, hl.dsp.focus({ workspace = tostring(workspace) }))
   bind("SUPER + " .. key, "Focus monitor of workspace " .. workspace, h.dispatch("focusmonitor " .. monitor))
 
-  bind("SUPER + SHIFT + " .. key, "Move window to workspace " .. workspace, hl.dsp.window.move({ workspace = tostring(workspace) }))
-  bind("SUPER + SHIFT + " .. key, "Move window to monitor of workspace " .. workspace, h.dispatch("movewindow " .. monitor))
+  bind(
+    "SUPER + SHIFT + " .. key, "Move window to workspace " .. workspace,
+    hl.dsp.window.move({
+      workspace = tostring(workspace)
+    })
+  )
+  bind(
+    "SUPER + SHIFT + " .. key, "Move window to monitor of workspace " .. workspace, h.dispatch("movewindow " .. monitor)
+  )
 end
