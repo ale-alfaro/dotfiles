@@ -1,0 +1,239 @@
+{
+        "panic": {
+                "prefix": "panic",
+                "body": [
+                        "panic!(\"${1}\");"
+                ],
+                "description": "panic!(…);"
+        },
+        "println": {
+                "prefix": "println",
+                "body": [
+                        "println!(\"${1}\");"
+                ],
+                "description": "println!(…);"
+        },
+        "derive": {
+                "prefix": "derive",
+                "body": [
+                        "#[derive(${1})]"
+                ],
+                "description": "#[derive(…)]"
+        },
+        "enum": {
+                "prefix": "enum",
+                "body": [
+                        "#[derive(Debug)]",
+                        "enum ${1:Name} {",
+                        "    ${2:Variant1},",
+                        "    ${3:Variant2},",
+                        "}"
+                ],
+                "description": "enum … { … }"
+        },
+        "pfn": {
+                "prefix": "pfn",
+                "body": [
+                        "pub fn ${1:name}(${2:arg}: ${3:Type}) -> ${4:RetType} {",
+                        "    ${5:todo!();}",
+                        "}"
+                ],
+                "description": "pub fn …(…) { … }"
+        },
+        "fn": {
+                "prefix": "fn",
+                "body": [
+                        "fn ${1:name}(${2:arg}: ${3:Type}) -> ${4:RetType} {",
+                        "    ${5:todo!();}",
+                        "}"
+                ],
+                "description": "fn …(…) { … }"
+        },
+        "for": {
+                "prefix": "for",
+                "body": [
+                        "for ${1:pat} in ${2:expr} {",
+                        "    ${3:todo!();}",
+                        "}"
+                ],
+                "description": "for … in … { … }"
+        },
+        "if-let": {
+                "prefix": "if-let",
+                "body": [
+                        "if let ${1:Some(pat)} = ${2:expr} {",
+                        "    ${0:todo!();}",
+                        "}"
+                ],
+                "description": "if let … = … { … }"
+        },
+        "if": {
+                "prefix": "if",
+                "body": [
+                        "if ${1:condition} {",
+                        "    ${2:todo!();}",
+                        "}"
+                ],
+                "description": "if … { … }"
+        },
+        "impl-trait": {
+                "prefix": "impl-trait",
+                "body": [
+                        "impl ${1:Trait} for ${2:Type} {",
+                        "    ${3:// add code here}",
+                        "}"
+                ],
+                "description": "impl … for … { … }"
+        },
+        "inline-fn": {
+                "prefix": "inline-fn",
+                "body": [
+                        "#[inline]",
+                        "pub fn ${1:name}() {",
+                        "    ${2:todo!();}",
+                        "}"
+                ],
+                "description": "inlined function"
+        },
+        "macro_rules": {
+                "prefix": "macro_rules",
+                "body": [
+                        "macro_rules! ${1:name} {",
+                        "    (${2}) => (${3})",
+                        "}"
+                ],
+                "description": "macro_rules! … { … }"
+        },
+        "main": {
+                "prefix": "main",
+                "body": [
+                        "fn main() {",
+                        "    ${1:todo!();}",
+                        "}"
+                ],
+                "description": "fn main() { … }"
+        },
+        "match": {
+                "prefix": "match",
+                "body": [
+                        "match ${1:expr} {}"
+                ],
+                "description": "match … { … }"
+        },
+        "mod-block": {
+                "prefix": "mod-block",
+                "body": [
+                        "mod ${1:name} {",
+                        "    ${2:// add code here}",
+                        "}"
+                ],
+                "description": "mod … { … }"
+        },
+        "static": {
+                "prefix": "static",
+                "body": [
+                        "static ${1:STATIC}: ${2:Type} = ${4:init};"
+                ],
+                "description": "static …: … = …;"
+        },
+        "struct-tuple": {
+                "prefix": "struct-tuple",
+                "body": [
+                        "struct ${1:Name}(${2:Type});"
+                ],
+                "description": "struct …(…);"
+        },
+        "struct-unit": {
+                "prefix": "struct-unit",
+                "body": [
+                        "struct ${1:Name};"
+                ],
+                "description": "struct …;"
+        },
+        "struct": {
+                "prefix": "struct",
+                "body": [
+                        "#[derive(Debug)]",
+                        "struct ${1:Name} {",
+                        "    ${2:field}: ${3:Type}",
+                        "}"
+                ],
+                "description": "struct … { … }"
+        },
+        "modtest": {
+                "prefix": "modtest",
+                "body": [
+                        "#[cfg(test)]",
+                        "mod test {",
+                        "    #[test]",
+                        "    fn ${1:name}() {",
+                        "        ${2:todo!();}",
+                        "    }",
+                        "}"
+                ],
+                "description": "#[cfg(test)]\nmod test {...}"
+        },
+        "test": {
+                "prefix": "test",
+                "body": [
+                        "#[test]",
+                        "fn ${1:name}() {",
+                        "    ${2:todo!();}",
+                        "}"
+                ],
+                "description": "#[test]"
+        },
+        "trait": {
+                "prefix": "trait",
+                "body": [
+                        "trait ${1:Name} {",
+                        "    ${2:// add code here}",
+                        "}",
+                        ""
+                ],
+                "description": "trait … { … }"
+        },
+        "type": {
+                "prefix": "type",
+                "body": [
+                        "type ${1:Alias} = ${2:Type};"
+                ],
+                "description": "type … = …;"
+        },
+        "while-let": {
+                "prefix": "while-let",
+                "body": [
+                        "while let ${1:Some(pat)} = ${2:expr} {",
+                        "    ${0:todo!();}",
+                        "}"
+                ],
+                "description": "while let … = … { … }"
+        },
+        "while": {
+                "prefix": "while",
+                "body": [
+                        "while ${1:condition} {",
+                        "    ${2:todo!();}",
+                        "}"
+                ],
+                "description": "while … { … }"
+        },
+        "pafn": {
+                "prefix": "pafn",
+                "body": [
+                        "pub async fn ${1:name}(${2:arg}: ${3:Type}) -> ${4:RetType} {",
+                        "    ${5:todo!();}",
+                        "}"
+                ],
+                "description": "pub async fn …(…) { … }"
+        },
+        "afn": {
+                "prefix": "afn",
+                "body": [
+                        "async fn ${1:name}(${2:arg}: ${3:Type}) -> ${4:RetType} {",
+                        "    ${5:todo!();}",
+                        "}"
+                ],
+                "description": "async fn …(…) { … }"
+        }
+}
