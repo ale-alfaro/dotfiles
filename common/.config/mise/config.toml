@@ -11,8 +11,7 @@ trusted_config_paths = [
         "~/dotfiles/",
 ]
 disable_backends = ["asdf"]
-disable_tools = ["pipx:west"]
-always_keep_download = false # deleted after install by default
+disable_tools = ["pypi:west"]
 always_keep_install = false # deleted on failure by default
 status = { missing_tools = "if_other_versions_installed", show_env = true, show_tools = true }
 task = { output = "interleave", run_auto_install = true, timings = true, show_full_cmd = true, source_freshness_hash_contents = true }
@@ -20,19 +19,23 @@ npm.package_manager = "bun"
 npm.bun = true
 pipx.uvx = true
 python.uv_venv_auto = "create|source"
-github.gh_cli_tokens = true
+# github.gh_cli_tokens = true
 cargo.binstall_native = true
 cargo.binstall = true
 color = true
-minimum_release_age_excludes = ["vfox-zephyr-sdk:*"]
+# minimum_release_age_excludes = ["zephyr-sdk:*"]
+
+download_cache = true
+download_cache_max_size = "2GiB"
 
 [tools]
 uv = "latest"
 python = ["3.12.9", "3.10.22"]
 rg = "latest"
 jqp = "latest"
-lua = "5.1"
+lua = "5.5"
 dprint = "latest"
+acli = "latest"
 lazygit = "latest"
 claude-code = "latest"
 cmake = "latest"
@@ -72,7 +75,6 @@ git-lfs = "latest"
 "github:joshmedeski/sesh" = "latest"
 "github:dlvhdr/diffnav" = "latest"
 "github:dandavison/delta" = "latest"
-"github:apple/pkl-lsp" = "latest"
 
 go = "latest"
 
@@ -88,13 +90,14 @@ cargo-binstall = "latest"
 
 "http:nrfutil" = { version = "1.4.0", url = "https://files.nordicsemi.com/artifactory/swtools/external/nrfutil/executables/x86_64-unknown-linux-gnu/nrfutil" }
 
-"vfox-zephyr-sdk:arm" = "latest"
-"vfox-zephyr-sdk:gdb-py" = "latest"
-"vfox-zephyr-sdk:west" = "latest"
-acli = "latest"
+# "zephyr-sdk:arm" = "latest"
+# "zephyr-sdk:gdb-py" = "latest"
+# "zephyr-sdk:west" = "latest"
 "pypi:ty" = "latest"
 "pypi:ruff" = "latest"
 "pypi:pyrefly" = "latest"
+"pypi:ptpython" = "latest"
+"pipx:gersemi" = "latest"
 
 [plugins]
-"vfox:zephyr-sdk" = "https://github.com/ale-alfaro/vfox-zephyr-sdk.git"
+"zephyr-sdk" = "https://github.com/ale-alfaro/vfox-zephyr-sdk"

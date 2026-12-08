@@ -1,0 +1,8 @@
+#!/usr/bin/env zsh
+#MISE description="setup wireguard and ssh-agent for remote server"
+set -euo pipefail
+wg-quick up wg0
+echo "wg0 interface is up"
+source <(ssh-agent)
+ssh-add ~/.ssh/arch_linux_id ~/.ssh/id_ed25519_yubikey
+echo "Initialized ssh-agent with keys in ~/.ssh"

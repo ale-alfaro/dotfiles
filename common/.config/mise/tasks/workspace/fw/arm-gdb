@@ -1,17 +1,27 @@
 #!/usr/bin/env zsh
-set -euxo pipefail
-#MISE description = "Spawn a fresh tmux window: west debugserver + pygdb + (telnet RTT | minicom UART)"
+set -euo pipefail
+#MISE description = "Spawn a fresh tmux window: west rtt (gdbserver + RTT) + pygdb + optional picocom UART"
 #MISE dir = "{{cwd}}"
 #MISE interactive = true
 #USAGE arg "<dir>" help="build dir"
-#USAGE flag "--serial [port]" help="Serial port"
+#USAGE flag "-s --serial [port]" help="Serial port"
+#USAGE flag "-l --load" help="Load merged.hex (or zephyr.hex) from gdb and reset"
 
-
-[[ -d "${usage_dir?}" ]] || { echo "${usage_dir} is not a directory"; exit 1 }
-elf="${usage_dir}/zephyr/zephyr.elf"
+[[ -d "$usage_dir" ]] || { echo "$usage_dir is not a directory"; exit 1 }
+elf="$usage_dir/zephyr/zephyr.elf"
 [[ -f "$elf" ]] || { echo "$elf is not found!"; exit 1 }
-command -v arm-zephyr-eabi-gdb-py || { echo "arm-zephyr-eabi-gdb-py not in path"; exit 1 }
+(( $+commands[arm-zephyr-eabi-gdb-py] )) || { echo "arm-zephyr-eabi-gdb-py not in path"; exit 1 }
 
-w=$(sesh window connect dbg -b -c "west rtt -d ${usage_dir} --rtt-client=nc" ) 
-tmux split-window -h -t "$w" "until nc -z localhost 2331; do sleep 1; done; arm-zephyr-eabi-gdb-py -ex='target remote :2331' -ex='mon reset' -ex='c' ${usage_dir}/zephyr/zephyr.elf"
-[[ -n "${usage_serial}" ]] && tmux split-window -t "$w" "picocom -b 115200  ${usage_serial}" \; select-layout -t "$w" tiled
+gdb=(arm-zephyr-eabi-gdb-py --se="$elf" -ex 'target remote :2331')
+if [[ "${usage_load:-}" == true ]]; then
+        hex="${usage_dir:a:h}/merged.hex"
+        [[ -f "$hex" ]] || hex="$usage_dir/zephyr/zephyr.hex"
+        gdb+=(-ex 'monitor reset' -ex "load $hex" -ex 'monitor reset')
+fi
+
+w=$(sesh window connect dbg --new -c "west rtt -d $usage_dir")
+sleep 1
+tmux split-window -h -t "$w" "${gdb[@]}"
+if [[ -n "${usage_serial:-}" ]]; then
+        tmux split-window -t "$w" "picocom -b 115200 $usage_serial" \; select-layout -t "$w" tiled
+fi

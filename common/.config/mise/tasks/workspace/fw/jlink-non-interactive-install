@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+#MISE description="Install JLink non-interactively"
+
+wget --post-data="accept_license_agreement=accepted&submit=Download+software" -O JLink_Linux.deb https://www.segger.com/downloads/jlink/JLink_Linux_V876_x86_64.deb
+
+

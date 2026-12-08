@@ -1,33 +1,17 @@
-
-
-["_stow:dotfiles"]
-hide = true
-dir = "{{cwd}}"
-usage = '''
-arg "[target]" {
-  help "Target"
-  default "{{xdg_config_home}}"
-}
-flag "-y --yes" {
-  help "Perform simulated operation instead of doing it"
-  global #true
-  env "STOW_NO_SIM"
-}
-'''
-run = '''
-stow \
-  {% if usage.yes %}-v{% else %}--simulate -vv{% endif %} \
-  --target {{ usage.target }} \
-  -R .
-'''
-
-["global:stow:doftiles"]
+["sysadmin:stow:dotfiles"]
 description = "Stow dotfiles"
-dir = '{{ env.HOME }}/dotfiles/common/.config'
-env = { STOW_NO_SIM = "1" }
-confirm = 'Do you want to stow {{exec(command="eza --oneline --all" ~ " ~/dotfiles/common/.config")}}'
+confirm = 'Do you want to stow {{exec(command="eza --oneline --all  ~/dotfiles/common/.config ~/dotfiles/linux/.config")}}'
 run = '''
-mise run _stow:dotfiles
+#!/usr/bin/env bash
+declare -a dirs
+dirs=(~/dotfiles/common/.config ~/dotfiles/linux/.config)
+for d in "${dirs[@]}"; do 
+        pushd "$d"
+        stow -v \
+          --target {{ xdg_config_home }} \
+          -R .
+        popd
+done
 echo "XDG_CONFIG_HOME: "
 eza --icons=always --oneline \
     --no-git --all \
@@ -44,7 +28,7 @@ sudo umount /mnt/backup
 '''
 
 
-["global:pacman:orphans"]
+["sysadmin:pacman:orphans"]
 hide = true
 usage = '''
 flag "-d --delete"
