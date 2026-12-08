@@ -19,6 +19,7 @@ preview_command = "eza --all --git --icons --color=always {}"
 startup_command = '''
 nvim -c ":lua require('fzf-lua').oldfiles({ cwd_only = function() return vim.api.nvim_command('pwd') ~= vim.env.HOME end })"
 '''
+
 tmuxp = ""
 
 [[session]]
@@ -31,8 +32,8 @@ path = "~/Documents/Obsidian"
 
 [[session]]
 name = 'aria'
-path = "~/sibel/eng/fw/aria-workspace-releases"
-preview_command = "west -q list -f '{name}': '{path}'"
+path = "~/sibel/eng/fw/aria-workspace-release"
+preview_command = "west ls"
 startup_command = 'tdl claude'
 
 [[window]]

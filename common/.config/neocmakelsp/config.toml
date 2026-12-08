@@ -1,0 +1,12 @@
+command_case = "lower_case"       # or "upper_case"
+enable_external_cmake_lint = true # true to use external cmake-lint
+line_max_words = 100
+
+[format]
+program = "gersemi"
+# Use two space indentation.
+args = ["--indent", "2"]
+
+# [included_cmakes]
+# files = ["global/config.cmake"] # some cmake files as global included files
+# glob_rules = ["global/*.cmake"]

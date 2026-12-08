@@ -90,9 +90,11 @@ pyrightconfig.json
 
 /compile_commands.json
 
+hk.local.pkl
 mise.local.toml
 mise.local.lock
-.miserc.*.toml
+/.miserc.toml
+/.miserc.*.toml
 
 .claude
 .cache/clangd

@@ -29,7 +29,6 @@ csrc:*.c
 zbuild:include:kconfig,zdts,cmake
 
 # Alias for --color=always --heading -n
---pretty
 
 # Because who cares about case!?
 --smart-case
