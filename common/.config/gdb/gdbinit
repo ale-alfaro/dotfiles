@@ -90,10 +90,3 @@ define z_arm_fault_handler_dump
       end
     end
   end
-break z_arm_fault
-commands
-  silent
-  info locals
-  z_arm_fault_handler_dump $reason $esf
-  bt
-end

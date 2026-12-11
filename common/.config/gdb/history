@@ -1949,3 +1949,167 @@ q
 mon reset
 c
 q
+bt
+b z_fatal_error 
+mon reset
+c
+q
+bt
+info threads
+q
+info threads
+q
+info rtos
+q
+c
+info threads
+q
+q
+c
+q
+mon
+q
+info threads
+info symbols
+info symbol
+p main
+q
+b z_fatal_error 
+mon reset
+c
+bt
+info thread
+threads
+thread
+thread apply all bt
+p $psp
+p $msp
+p $lr
+p ($lr & (1 << 2))
+p ($lr & (1 << 1))
+p/a (uint32_t[8])$msp
+p/a *(uint32_t[8])$msp
+p/a *(uint32_t[8]*)$msp
+p/a *(uint32_t[8]*)$psp
+x/w *(uint32_t[8]*)$psp
+x/4w $psp
+x/8w $psp
+x/16w $psp
+info symbol 0x176b
+p 0x176b
+p *0x176b
+x/4w *0x176b
+q
+p *0xcbcc
+x/4w *0xcbcc
+l kswap.h
+file kswap.h
+help file
+help source
+apropos source
+help list
+list external/zephyr/kernel/include/kswap.h:210
+list 20 external/zephyr/kernel/include/kswap.h:210 -
+list external/zephyr/kernel/include/kswap.h:210 -
+l -
+p $lr & (1 << 2)
+p $lr & (1 << 1)
+x/4w $psp
+x/4w ($psp - 0x8)
+x/32w ($psp - 0x8)
+p shell_rtt_stack
+info symbol shell_rtt_stack
+help p
+x shell_rtt_stack
+x/64w shell_rtt_stack 
+x/128w shell_rtt_stack 
+x/1024w shell_rtt_stack 
+load build/sample_crn120/merged.hex 
+mon reset
+c
+q
+b z_fatal_error 
+mon reset
+c
+q
+info threads
+q
+c
+qn
+q
+q
+stack-watch sysworkq 900
+bt
+stack-usage
+x/w sys_work_q_stack 
+x/1024w sys_work_q_stack 
+ptype
+help ptype
+ptype struct _callee_saved
+ptype _kernel
+ptype _kernel.cpus[0]
+ptype _kernel.threads
+ptype _kernel.cpus[0].current 
+p *_kernel.threads
+p _kernel.cpus[0]
+p _kernel
+info threads
+p _thread_base
+p _thread_stack_info 
+info threads 
+thread 
+thread name
+mon reset
+b
+delete 4
+info b
+source mise-tasks/stack_forensics.py 
+stack-mark
+c
+q
+stack-usage
+stack-frames
+stack-watch
+stack-watch sys_workq
+help stack-watch
+info threads
+b main
+b
+d 3
+info b
+thread name
+info threads 
+p sys_work_q_stack 
+load build/crn120_ovf_old/merged.hex 
+d 2
+d 1
+file build/crn120_ovf_old/crn120/zephyr/zephyr.elf
+bt
+mon halt
+mon reset
+c
+q
+q
+stack-usage 
+q
+monitor
+target
+q
+b main
+stack-mark
+c
+stack-usage
+info trheads
+info trhead
+info thread
+q
+b main
+stack-frames 
+stack-mark
+c
+stack-usage
+q
+run
+bt
+quit
+q

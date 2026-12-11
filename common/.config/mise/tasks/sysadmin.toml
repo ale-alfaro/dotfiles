@@ -3,19 +3,16 @@ description = "Stow dotfiles"
 confirm = 'Do you want to stow {{exec(command="eza --oneline --all  ~/dotfiles/common/.config ~/dotfiles/linux/.config")}}'
 run = '''
 #!/usr/bin/env bash
+set -euo pipefail
 declare -a dirs
 dirs=(~/dotfiles/common/.config ~/dotfiles/linux/.config)
 for d in "${dirs[@]}"; do 
-        pushd "$d"
+        pushd "$d" || exit 1
         stow -v \
           --target {{ xdg_config_home }} \
           -R .
         popd
 done
-echo "XDG_CONFIG_HOME: "
-eza --icons=always --oneline \
-    --no-git --all \
-    {{ xdg_config_home }}
 '''
 
 ["sysadmin:backup:hard-drive"]
