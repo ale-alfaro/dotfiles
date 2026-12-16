@@ -23,6 +23,9 @@ minimum_release_age_excludes = ["zephyr-sdk:*"]
 download_cache = true
 download_cache_max_size = "2GiB"
 
+dotfiles.root = "~/dotfiles"
+dotfiles.relative_symlinks = true
+
 [tools]
 bat = "latest"
 bat-extras = "latest"
@@ -89,3 +92,25 @@ cargo-binstall = "latest"
 
 [plugins]
 "zephyr-sdk" = "https://github.com/ale-alfaro/vfox-zephyr-sdk"
+
+
+[dotfiles]
+"~/.zshenv" = "~/dotfiles/common/.config/zsh/.zshenv"
+
+[dotfile_groups.common]
+target = "~"
+mode = "symlink-each"
+exclude = ["/bin", "/llm", "/home", "/.config/mise", "*.md"]
+
+[dotfile_groups.common.entries]
+"~/.config/nvim" = { mode = "symlink" } # link the whole dir, like stow
+
+[dotfile_groups.linux] # Arch desktop: hypr, waybar, …
+target = "~"
+mode = "symlink-each"
+exclude = ["/bin", "/install", "/etc", "/hw_config", "/applications"]
+
+[bootstrap.packages]
+git = "latest"
+zsh = "latest"
+"pacman:hyprland" = "latest" # skipped on Ubuntu

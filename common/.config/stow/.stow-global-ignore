@@ -37,3 +37,4 @@ scratch
 .*\.python-version
 .*\.envrc
 chromium
+mise.boot.toml

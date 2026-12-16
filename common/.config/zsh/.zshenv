@@ -12,4 +12,4 @@ export XDG_CACHE_HOME=$HOME/.cache
 
 # Default programs to run are in $XDG_CONFIG_HOME/uwsm/default
 export ZDOTDIR=$HOME/.config/zsh
-
+export PATH="$HOME/.local/bin:$PATH"
