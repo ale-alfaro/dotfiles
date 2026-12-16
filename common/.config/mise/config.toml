@@ -85,7 +85,7 @@ git-lfs = "latest"
 [dotfile_groups.common]
 target = "~"
 mode = "symlink-each"
-exclude = ["/bin", "/llm", "/home", "/.config/mise", "*.md"]
+exclude = ["/bin", "/llm", "/.config/mise", "*.md"]
 
 [dotfile_groups.common.entries]
 "~/.config/nvim" = { mode = "symlink" } # link the whole dir, like stow
