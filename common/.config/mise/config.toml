@@ -81,6 +81,7 @@ git-lfs = "latest"
 
 [dotfiles]
 "~/.zshenv" = "~/dotfiles/common/.config/zsh/.zshenv"
+"~/.ssh" = { permissions = "0700" }
 
 [dotfile_groups.common]
 target = "~"
