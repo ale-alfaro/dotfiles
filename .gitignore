@@ -17,24 +17,12 @@ SEGGER/
 linux/.config/hypr/hyprland/hw
 btop.conf
 *target.wants
-# common/.config/codex/sessions/2025
-# common/.config/codex/history.jsonl
-# common/.config/codex/version.json
-# common/.config/codex/auth.json
 SEGGERJLinkRTTViewerSettings.ini
 # dtsh/history
 linux/.config/ly/save.txt
-**/codex/shell_snapshots
-**/codex/sessions*
-**/codex/history*
-**/codex/version*
-**/codex/auth*
-**/codex/tmp*
 log
 **/tmux/plugins
-**/codex/skills/.system
-**/zsh/plugins
 /common/llm/ts/state
 *hosts.yml
-resume.pdf
 *tokens.toml
+/common/.config/dprint/.editor-approvals.lock

@@ -25,6 +25,10 @@
       "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
       "src": "https://github.com/rebelot/kanagawa.nvim"
     },
+    "llama.vim": {
+      "rev": "3f3617ba5ed6ad6c60309dd0bfe4870eacb6803f",
+      "src": "https://github.com/ggml-org/llama.vim"
+    },
     "mini.nvim": {
       "rev": "ed8683521996657ce774e5eec9d2f9b1b5ecef82",
       "src": "https://github.com/nvim-mini/mini.nvim"

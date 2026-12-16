@@ -1,0 +1,15 @@
+#!/usr/bin/env zsh
+#MISE description="setup wireguard and ssh-agent for remote server"
+#MISE tools = { "cmake" = "latest", ccache = "latest", ninja = "latest" }
+#MISE env = { LLAMA_CPP_DIR = "/tmp/llama-cpp-build" }
+#USAGE flag "--static" help="Build as a static binary instead of dynamic libs"
+set -euo pipefail
+
+[[ -d "$LLAMA_CPP_DIR" ]] || git clone https://github.com/ggml-org/llama.cpp "$LLAMA_CPP_DIR"
+pushd "$LLAMA_CPP_DIR" || exit 1
+cmake -G Ninja -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86 \
+      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/.local \
+       -DBUILD_SHARED_LIBS="${${usage_static:+OFF}:-ON}"
+cmake --build build -j
+cmake --install build
+popd

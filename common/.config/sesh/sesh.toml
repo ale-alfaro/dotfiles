@@ -15,19 +15,26 @@ preview_min_width = 100
 preview_border = "line"
 
 [default_session]
-preview_command = "eza --all --git --icons --color=always {}"
+preview_command = "eza -1 -al --git --icons --color=always {}"
 startup_command = '''
-nvim -c ":lua require('fzf-lua').oldfiles({ cwd_only = function() return vim.api.nvim_command('pwd') ~= vim.env.HOME end })"
+nvim -c ":FzfLua global cwd_only=true cwd=%:p:h"
 '''
 
 tmuxp = ""
 
 [[session]]
-name = "Common Config"
+name = "ssh-office"
+path = "/tmp"
+startup_command = "ssh runner_office"
+preview_command = ""
+
+
+[[session]]
+name = ".config"
 path = "~/dotfiles/common/.config"
 
 [[session]]
-name = "Obsidian"
+name = "obsidian"
 path = "~/Documents/Obsidian"
 
 [[session]]

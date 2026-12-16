@@ -3,7 +3,9 @@ VimRc.later(function()
 end)
 
 VimRc.later(function()
-    require('extras.completion').setup_blink()
+    require(
+        'extras.completion'
+    )
 end)
 
 VimRc.later(function()

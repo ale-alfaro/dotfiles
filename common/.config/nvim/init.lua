@@ -148,6 +148,7 @@ vim.pack.add {
         'main'
     ),
     gh 'rebelot/kanagawa.nvim',
+    gh 'ggml-org/llama.vim',
 }
 vim.cmd [[
   packadd nvim.undotree
@@ -317,6 +318,23 @@ VimRc.now(function()
         'Quit All'
     )
 
+    local lsp_gr_keys = {
+        { 's', '<Cmd>Trouble symbols toggle<CR>', 'Doc Symbols (Trouble)' },
+        { 'l', '<Cmd>FzfLua lsp_document_symbols<CR>', 'Doc Symbols (Fzf)' },
+        { 'r', '<Cmd>FzfLua lsp_references<cr>', 'References' },
+        { 'd', '<Cmd>FzfLua lsp_definitions<CR>', 'Goto Definition' },
+        { 'D', '<Cmd>FzfLua lsp_declaration<CR>', 'Goto Declaration' },
+    }
+    for _, key in ipairs(
+        lsp_gr_keys
+    ) do
+        vim.keymap.set(
+            'n',
+            'gr' .. key[1],
+            key[2],
+            { desc = key[3] }
+        )
+    end
     local nmap_leader = function(key, keycmd, desc)
         vim.keymap.set(
             'n',
