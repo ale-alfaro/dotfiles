@@ -5,6 +5,7 @@ export BAT_THEME=ansi
 export MANPAGER="nvim +Man!"
 # zsh options
 export HISTFILE="$XDG_DATA_HOME/zsh/history"
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
 export HISTSIZE=25001 # Maximum events for internal history
 export SAVEHIST=25001 # Maximum events in history file
 export KEYTIMEOUT=5

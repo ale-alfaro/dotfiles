@@ -93,7 +93,7 @@ zstyle ':fzf-tab:complete:*' fzf-bindings 'tab:toggle+down,shift-tab:toggle+up'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color=always $realpath'
 
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+__init_plugins zsh-users/zsh-autosuggestions
 [[ -f $ZDOTDIR/plugins/bd.zsh ]] && source $ZDOTDIR/plugins/bd.zsh
 
 #######################################################
@@ -145,10 +145,10 @@ fi
 #######################################################
 # Aliases and local overrides
 #######################################################
-[[ -n "${SSH_CONNECTION}" ]] && source $XDG_CONFIG_HOME/uwsm/env
+[[ -n "${SSH_CONNECTION}" && -f $XDG_CONFIG_HOME/uwsm/env ]] && source $XDG_CONFIG_HOME/uwsm/env
 [[ -f $ZDOTDIR/.aliases ]] && source $ZDOTDIR/.aliases
 [[ -f $ZDOTDIR/.zshrc.local ]] && source $ZDOTDIR/.zshrc.local
 [[ -f $ZDOTDIR/.aliases.local ]] && source $ZDOTDIR/.aliases.local
 
 # Must be sourced last so it sees every widget.
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+__init_plugins zsh-users/zsh-syntax-highlighting

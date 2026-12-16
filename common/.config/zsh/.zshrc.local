@@ -74,8 +74,8 @@ rehash_precmd() {
 }
 add-zsh-hook -Uz precmd rehash_precmd
 
-[[ ${TERM:-} != dumb ]] && eval "$(starship init zsh)"
 safe_source mise activate zsh
+[[ ${TERM:-} != dumb ]] && safe_source starship init zsh
 
 # _ZO_MAXAGE - Configures the aging algorithm, which limits the maximum number of entries in the database. By default, this is set to 10000.
 #

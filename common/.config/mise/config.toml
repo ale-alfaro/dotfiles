@@ -54,6 +54,8 @@ pkl = "latest"
 ninja = "latest"
 clang-format = "latest"
 fzf = "latest"
+starship = "latest"
+zoxide = "latest"
 usage = "latest"
 
 bun = "latest"
