@@ -27,3 +27,4 @@ log
 *tokens.toml
 /common/.config/dprint/.editor-approvals.lock
 config.local.toml
+miserc.local.toml
