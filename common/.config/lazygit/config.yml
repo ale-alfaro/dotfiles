@@ -243,7 +243,8 @@ git:
     - develop
   # Prefix to use when skipping hooks. E.g. if set to 'WIP', then pre-commit hooks
   # will be skipped when the commit message starts with 'WIP'
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
   autoFetch: false
   autoRefresh: true
   # If not "none", lazygit will automatically fast-forward local branches to match

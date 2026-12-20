@@ -149,6 +149,7 @@ vim.pack.add {
     ),
     gh 'rebelot/kanagawa.nvim',
     gh 'ggml-org/llama.vim',
+    gh 'mfussenegger/nvim-dap',
 }
 vim.cmd [[
   packadd nvim.undotree

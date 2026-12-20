@@ -90,11 +90,16 @@ bind("SUPER + SHIFT + O", "OCR Screenshot", home .. "/dotfiles/linux/bin/better-
 bind("SUPER + D", "Start dictation", "voxtype record toggle")
 
 -- Zoom
-bind(
-    "SUPER + CTRL + Z", "Zoom in",
-    "hyprctl keyword cursor:zoom_factor $(hyprctl getoption cursor:zoom_factor -j | jq '.float + 1')"
-)
-bind("SUPER + CTRL + ALT + Z", "Reset zoom", "hyprctl keyword cursor:zoom_factor 1")
+local function zoom(step)
+    return function()
+        local factor = step and math.max(1, hl.get_config("cursor:zoom_factor") + step) or 1
+        hl.config({ cursor = { zoom_factor = factor } })
+    end
+end
+
+bind("SUPER + CTRL + Z", "Zoom in", zoom(1))
+bind("SUPER + CTRL + SHIFT + Z", "Zoom out", zoom(-1))
+bind("SUPER + CTRL + ALT + Z", "Reset zoom", zoom())
 
 -- Universal clipboard. Same dispatcher hyprlang used, so semantics are identical.
 bind("SUPER + C", "Universal copy", h.dispatch("sendshortcut CTRL,Insert,"))

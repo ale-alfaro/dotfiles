@@ -12,12 +12,10 @@ local autocmd = function(evt, cb, desc, other)
         )
     )
 end
-autocmd('TextYankPost', function()
-    (vim.hl or vim.highlight).on_yank()
-end, 'Highlight on yank'
-)
 vim.cmd [[
-:autocmd! nvim.terminal TermClose
+autocmd TextYankPost * silent! lua vim.hl.hl_op {higroup='Visual', timeout=300}
+autocmd TextPutPost  * silent! lua vim.hl.hl_op {higroup='Visual', timeout=300}
+autocmd! nvim.terminal TermClose
 ]]
 autocmd('BufRead', function(ev)
     vim.g.autoformat = false

@@ -1,5 +1,5 @@
 #:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
-blacklist = [".config", "build", "scratch"]
+blacklist = ["build", "scratch"]
 sort_order = ["tmux", "config", "zoxide"]
 
 [tui]
@@ -23,14 +23,16 @@ nvim -c ":FzfLua global cwd_only=true cwd=%:p:h"
 tmuxp = ""
 
 [[session]]
-name = "ssh-office"
-path = "/tmp"
-startup_command = "ssh runner_office"
-preview_command = ""
+name = "nvim"
+path = "~/.config/nvim"
 
 
 [[session]]
-name = ".config"
+name = "dots-linux"
+path = "~/dotfiles/linux/.config"
+
+[[session]]
+name = "dots-common"
 path = "~/dotfiles/common/.config"
 
 [[session]]

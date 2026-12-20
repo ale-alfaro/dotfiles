@@ -8,11 +8,9 @@ unix_default_inline_shell_args = "zsh -eu -c"
 trusted_config_paths = ['~/sibel/eng/fw/anne-workspace', "~/dotfiles/"]
 disable_backends = ["asdf"]
 disable_tools = ["pypi:west"]
-always_keep_install = false                                                                                                            # deleted on failure by default
+always_keep_install = false                                                                    # deleted on failure by default
 status = { missing_tools = "if_other_versions_installed", show_env = true, show_tools = true }
-task = { output = "interleave", run_auto_install = true, timings = true, show_full_cmd = true, source_freshness_hash_contents = true }
 npm.package_manager = "bun"
-npm.bun = true
 pipx.uvx = true
 python.uv_venv_auto = "create|source"
 cargo.binstall_native = true
@@ -26,18 +24,29 @@ download_cache_max_size = "2GiB"
 dotfiles.root = "~/dotfiles"
 dotfiles.relative_symlinks = true
 
+system_packages.managers = ["pacman"]
+
+[settings.github]
+credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
+
+[settings.task]
+output = "interleave"
+run_auto_install = true
+timings = true
+show_full_cmd = true
+source_freshness_hash_contents = true
+
+[task_config]
+shell = 'mise'
+
+
 [tools]
 bat = "latest"
 bat-extras = "latest"
 uv = "latest"
-python = ["3.12.9", "3.10.22"]
+python = ["3.12.9"]
 rg = "latest"
-jqp = "latest"
-lua = "5.5"
-dprint = "latest"
-acli = "latest"
 lazygit = "latest"
-claude-code = "latest"
 cmake = "latest"
 tree-sitter = "latest"
 tmux = "latest"
@@ -49,8 +58,6 @@ shellcheck = "latest"
 jq = "latest"
 difftastic = "latest"
 yq = "latest"
-sd = "latest"
-pkl = "latest"
 ninja = "latest"
 clang-format = "latest"
 fzf = "latest"
@@ -59,23 +66,17 @@ zoxide = "latest"
 usage = "latest"
 
 bun = "latest"
-"npm:bash-language-server" = "latest"
-"npm:yaml-language-server" = "latest"
-"npm:vscode-langservers-extracted" = "latest"
-"npm:defuddle" = "latest"
 
 gh = "latest"
-git-lfs = "latest"
 "github:clangd/clangd" = "latest"
 "github:joshmedeski/sesh" = "latest"
-"github:dlvhdr/diffnav" = "latest"
 "github:dandavison/delta" = "latest"
 
-"pypi:ty" = "latest"
-"pypi:ruff" = "latest"
-"pypi:pyrefly" = "latest"
-"pypi:ptpython" = "latest"
-"pipx:gersemi" = "latest"
+hk = "latest"
+
+[wrappers.python]
+command = "uv"
+args = ["run", "python"]
 
 [plugins]
 "zephyr-sdk" = "https://github.com/ale-alfaro/vfox-zephyr-sdk"

@@ -1,4 +1,4 @@
-VimRc.later(function()
+VimRc.now_if_args(function()
     local languages = {
         'bash', 'c', 'cmake', 'comment', 'cpp', 'css', 'csv', 'devicetree', 'diff', 'dockerfile', 'dot', 'doxygen',
         'editorconfig', 'gdscript', 'git_config', 'git_rebase', 'gitattributes', 'gitcommit', 'gitignore', 'go', 'html',
@@ -38,11 +38,16 @@ VimRc.later(function()
             )
         end
     end
+    vim.treesitter.language.register(
+        "toml",
+        "mise"
+    )
     vim.api.nvim_create_autocmd("FileType", { -- enable treesitter highlighting and indents
         callback = function(args)
             local filetype = args.match
             if vim.bo[args.buf].filetype == 'bigfile' then return end
-            local lang = vim.treesitter.language.get_lang(
+            local lang
+            lang = vim.treesitter.language.get_lang(
                 filetype
             )
             if lang
@@ -50,11 +55,11 @@ VimRc.later(function()
                     lang
                 ) then
                 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-                vim.wo[0][0].foldmethod = 'expr'
-                vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-                vim.api.nvim_buf_call(args.buf, function()
-                    vim.cmd.normal 'zx'
-                end)
+                -- vim.wo[0][0].foldmethod = 'expr'
+                -- vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+                -- vim.api.nvim_buf_call(args.buf, function()
+                --     vim.cmd.normal 'zx'
+                -- end)
                 vim.treesitter.start()
             end
         end,

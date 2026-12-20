@@ -1,6 +1,20 @@
 # Heavy/work tools, loaded only where `env = ["full"]` is set in miserc.local.toml
 [tools]
+acli = "latest"
 go = "latest"
+claude-code = "latest"
+jqp = "latest"
+sd = "latest"
+"npm:defuddle" = "latest"
+dprint = "latest"
+git-lfs = "latest"
+"pypi:ty" = "latest"
+"pypi:pyrefly" = "latest"
+"pypi:ptpython" = "latest"
+"pipx:gersemi" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:yaml-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
 
 rust = "latest"
 rust-analyzer = "latest"
@@ -10,8 +24,10 @@ cargo-binstall = "latest"
 "cargo:tealdeer" = { version = "latest", features = "native-tls" }
 "cargo:emmylua_ls" = "latest"
 "cargo:emmylua_formatter" = "latest"
+"github:dlvhdr/diffnav" = "latest"
 
 "http:nrfutil" = { version = "1.4.0", url = "https://files.nordicsemi.com/artifactory/swtools/external/nrfutil/executables/x86_64-unknown-linux-gnu/nrfutil" }
+jactionlint = "latest"
 
 "zephyr-sdk:gdb-py" = "latest"
 "zephyr-sdk:west" = "latest"

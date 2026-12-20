@@ -1,0 +1,22 @@
+#!/usr/bin/env zsh
+#MISE description="Create and register new sibel deploy key"
+#USAGE arg "<remote>" help="Remote that requires access to target repo"
+#USAGE arg "<target>" help="Remote repo that the deploy key will be registered with"
+
+set -e
+
+repo_name="${usage_remote##*/}"
+target_name="${usage_target##*/}"
+keyname="${repo_name}-${target_name}"
+key="${HOME}/.ssh/deploy/${(L)keyname//_/-}"
+secret_name="SSH_DEPLOY_KEY_${(U)target_name//-/_}"
+desc="${repo_name} CI"
+[[ -f "$key" ]] || {
+        ssh-keygen -t ed25519 -C "$desc" -N "" -f "$key"
+}
+# if gh secret list --json name --jq '.[] | select(.name == "")' >/dev/null ; then
+# fi
+gh secret set  "$secret_name" -R "$usage_remote" < "$key"
+
+gh repo deploy-key add "${key}.pub" -R "$usage_target" -t "$desc"
+rm "$key" "${key}.pub"

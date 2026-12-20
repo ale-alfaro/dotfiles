@@ -161,12 +161,9 @@ local lsp_on_attach = function(client, bufnr)
     -- Code Action
     if client:supports_method 'textDocument/codeAction' then
         require 'vimrc_lsp.code_action'.on_attach(bufnr, client)
-        vim.keymap.set(
-            'n', 'gra', '<Cmd>lua require("tiny-code-action").code_action() <CR>',
-            {
-                desc = 'Code Action Menu ',
-            }
-        )
+        vim.keymap.set('n', 'gra', '<Cmd>lua require("tiny-code-action").code_action() <CR>', {
+            desc = 'Code Action Menu ',
+        })
     end
 end
 -- Set up LSP servers.
@@ -285,9 +282,6 @@ VimRc.later(function()
     local servers = lsp_configs_get()
     vim.lsp.enable(
         servers
-    )
-    require(
-        'vimrc_lsp.emmylua_ls'
     )
 
     -- HACK: Override buf_request to ignore notifications from LSP servers that don't implement a method.
